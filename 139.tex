@@ -1,0 +1,2025 @@
+% Compile three times with pdfLaTeX to resolve the contents and references.
+% Keep timestamps, compiler details and random trailer IDs out of the PDF.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en},pdftitle={Cocyclic Hadamard matrices and nilpotent rings},pdfauthor={Teo Banica and Santiago Pineda Montoya}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\title{Cocyclic Hadamard matrices and nilpotent rings}
+\author{\normalsize\MakeUppercase{Teo Banica and Santiago Pineda Montoya}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask when a Fourier matrix can be a cocycle on a nonabelian group. We show that the group must be the group $1+R$ in the unitization of a finite nilpotent ring, with an invariant Fourier pairing. Such examples of order $n$ exist precisely when $p^4$ divides $n$ for some prime $p$. For symmetric pairings the exponent increases to $6$. We classify the noncommutative paired rings at order $p^4$, including the eight types at order $16$. We obtain the problem from a family of eigenvectors of tensor products of Hadamard matrices, and prove a dimension-independent stability result for these eigenvectors.
+\end{abstract}
+
+\begingroup
+\color{linkred}\hypersetup{linkcolor=linkred}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Can the entries of a Fourier matrix satisfy the cocycle identity for a nonabelian group? We want to use the same group law for the rows and columns. For the usual addition the identity follows from the character identities.
+
+Consider for instance the following matrix of signs of size $16$, with $x,y\in\F_2^4$ and vectors written as columns,
+\[
+ S(x,y)=(-1)^{x^tMy},\qquad M=\begin{pmatrix}
+ 0&0&1&0\\0&0&1&1\\1&0&0&0\\0&1&0&0
+ \end{pmatrix}.
+\]
+Since $M$ is invertible, $S$ is a column permutation of the Walsh matrix $F_2^{\otimes4}$. Of the $24$ group laws for $S$, exactly $8$ are nonabelian, $4$ for each of the groups
+\[
+             D_8\times\Z_2,\qquad Q_8\times\Z_2,
+\]
+where $D_8$ is the symmetry group of the square and $Q_8$ is the quaternion group.
+
+The Walsh matrix $F_2^{\otimes4}$ itself admits $104$ laws, all abelian. For the usual Walsh matrices the first nonabelian law occurs at size $64$. How can a column permutation make such a difference?
+
+Let $X$ be a finite abelian group of order $n$. A Fourier matrix on $X$ is given by a perfect pairing $\beta:X\times X\to\T$, that is, a character in each variable identifying $X$ with its dual. When the row and column labels are tied together, the way we identify the two copies of $X$ matters. One can read this identification in the square of the normalized Fourier transform $W$. Indeed,
+\[
+       (W^2f)(x)=f(-\nu x),\qquad \beta(x,y)=\beta(y,\nu x).
+\]
+For a symmetric pairing $\nu$ is the identity. In our example it is a nontrivial involution.
+
+There is a simple geometric description of the group laws we are looking for. Adjoin a unit to a ring $R$ with additive group $X$ and consider the translate of $X$ through the unit,
+\[
+                        G=1+R\ \subset\ \widetilde R.
+\]
+If $R$ is nilpotent, meaning that all products of some fixed length vanish, every element of this translate is invertible by a finite geometric sum. Thus $G$ is a group. Its left and right translations act by affine transformations in the coordinates of $X$. The condition we need is that their linear parts be adjoint for the Fourier pairing.
+
+\begin{introtheorem}
+A group law on $X$ with identity $0$ makes $\bar\beta$ a cocycle precisely when the identification $x\mapsto 1+x$ takes it to multiplication in $1+R$ for a nilpotent ring on $X$ satisfying
+\[
+                   \beta(xy,z)=\beta(x,yz)
+\]
+for all $x,y,z\in R$. The multiplication on $R$ is uniquely determined.
+\end{introtheorem}
+
+In one direction this is a computation with the two translations. In the other direction the cocycle identity itself forces the translations to be affine. For example, the ideal $(t)$ in $\F_2[t]/(t^3)$ has additive group $\Z_2^2$, whereas $1+t$ generates a cyclic group of order $4$. In this case one Fourier matrix serves both abelian groups as a cocycle.
+
+\begin{introtheorem}
+A Fourier matrix of size $n$ admitting a nonabelian law as in Theorem A exists exactly when $p^4\mid n$ for some prime $p$. With the additional requirement that the pairing be symmetric, the condition is $p^6\mid n$ for some prime $p$.
+\end{introtheorem}
+
+The result concerns existence at a given size. For instance, no nonabelian law works for the usual $F_n$ on $\Z_n$, whatever the factorization of $n$. Indeed the additive group of every quotient ring would be cyclic, and the ring would be commutative.
+
+The difference between the two bounds comes from the commutator. For a symmetric pairing, pairing $xy-yx$ with $z$ gives an alternating character in three variables. To be nontrivial it needs at least three independent directions. For a general pairing one has a trilinear form with a twist in its cyclic symmetry, and two directions suffice. This observation also gives a way to classify the examples of smallest prime power order.
+
+\begin{introtheorem}
+Up to ring isomorphisms preserving the pairing, there are eight noncommutative examples at order $16$. At order $p^4$ for an odd prime $p$ their number is
+\[
+  2p^2+3p+10\big({\rm 1}_{3\mid p-1}+{\rm 1}_{4\mid p-1}\big).
+\]
+For each prime the groups $1+R$ so obtained have exactly two isomorphism types.
+\end{introtheorem}
+
+We give multiplication tables and pairings for all these examples, allowing the additive group to have elements of order $p^2$. The equivalence in Theorem C keeps track of both laws and of every entry of the matrix. Under ordinary Hadamard equivalence all Fourier matrices on a given additive group are equivalent.
+
+Let us explain the analytic origin of the problem. Let $Y$ be a group of order $n$ and $S$ a complex Hadamard matrix on $Y$ whose entries are a normalized cocycle, so
+\[
+ S(e,y)=S(y,e)=1,\qquad S(y,t)S(yt,u)=S(y,tu)S(t,u).
+\]
+Consider the unitary $U_S=(F\otimes S)/n$, with $F(x,u)=\beta(x,u)$. Following the graph construction of \cite[Section 11]{ct}, we put a character in each column of an array, with an arbitrary phase,
+\[
+ B(x,y)=\beta(x,\sigma(y))c(y),\qquad \sigma:Y\to X,\quad c:Y\to\T.
+\]
+Which of these arrays are eigenvectors? One Fourier transform concentrates each column at a single point. As a result the eigenvector equation determines the whole second matrix.
+
+\begin{introtheorem}
+A graph eigenarray exists precisely when $S(y,t)=\overline{\beta(Ay,At)}$ for a bijection $A:Y\to X$ with $Ae=0$. All solutions, up to a global phase, are given by
+\[
+ \sigma(y)=Ay+b,\qquad c(y)=\beta(Ay,b),\qquad \lambda=\beta(b,b)
+\]
+as $A$ ranges over these bijections and $b$ over $\ker(1+\nu)$. In particular $y\mapsto1+Ay$ identifies $Y$ with a group as in Theorem A.
+\end{introtheorem}
+
+There is also a quantitative version. We use the mean square norm on entries, so that a graph array has norm one. The first step is an exact identity
+\[
+ \|U_SB-\lambda B\|_2^2=
+ \E_{y,t}\left|S(y,t)-\lambda\overline{\beta(\sigma(y),\sigma(t))}
+                       c(y)\overline{c(t)}\right|^2
+\]
+which even allows repeated labels. If we minimize the left side over all graph arrays and all phases, requiring bijective labels increases the minimum by a factor at most $5/2+\sqrt2$. For a cocycle we can recover an exact group law and correct the array as well.
+
+\begin{introtheorem}
+Suppose $S$ is a normalized cocyclic Hadamard matrix and a graph array has squared residual $\delta\le10^{-11}$ at $\lambda\in\T$. There are a ring and an identification $y\mapsto1+Ay$ as above, a phase $\kappa$ and a graph array $B_0$ such that, for $S_0(y,t)=\overline{\beta(Ay,At)}$,
+\[
+ U_{\kappa S_0}B_0=\lambda B_0,\qquad
+ \max\big\{\|S-\kappa S_0\|_2^2,\|B-B_0\|_2^2\big\}\le 2\cdot10^9\delta .
+\]
+Thus the same divisibility conditions persist for small residuals on nonabelian groups.
+\end{introtheorem}
+
+The scalar $\kappa$ cannot in general be omitted, even for real matrices. The point is that normalization uses only one row and one column, and these can become invisible in the mean square norm.
+
+For cocyclic matrices from forms over finite Frobenius rings see McGuire and Ward \cite{mw}. Bieliavsky, Gayral, Neshveyev and Tuset \cite{bgnt} use two complementary subgroups to index a Hadamard matrix. Here we prescribe the Fourier pairing on a single set and vary the group law on it. For invariant forms, dual space extensions and twisted cyclicity see Bordemann \cite{bo}, Murray \cite{mu} and Dubois-Violette \cite{dv}.
+
+The paper is organized as follows. Sections 1--3 treat graph eigenarrays and Section 4 the unitization. Sections 5--8 establish the two bounds and describe the powers at both minima. Sections 9--11 classify and count the examples, including all laws on the two matrices above. Section 12 deals with stability.
+
+\medskip
+\noindent\textit{Acknowledgments.} We thank Claude for checking the manuscript and for the independent enumeration that led to the counts $104$ and $24$. OpenAI ChatGPT and Codex assisted with the mathematics, programs and writing.
+
+\section{Fourier matrices and graph arrays}
+
+The tensor product of two Fourier matrices has many vectors with entries on the unit circle whose transforms have the same property. A simple way of obtaining them is to put the characters of the first group in the columns, in any order, and multiply them by arbitrary phases. The Fourier transform of a character is concentrated at one point. Thus, when each character occurs once, the transform in the first variable leaves just one nonzero entry in each row.
+
+Let us make this computation with a more general second factor. We write $\T=\{z\in\C:|z|=1\}$, and use additive notation for a finite abelian group $X$ of order $n$. A perfect pairing is a map $\beta:X\times X\to\T$ satisfying
+\[
+ \beta(x,u+v)=\beta(x,u)\beta(x,v),\qquad \beta(x+z,u)=\beta(x,u)\beta(z,u),
+\]
+with $\beta(x,\cdot)=1$ only for $x=0$. The characters $\beta(x,\cdot)$ are distinct and their number is $n$, so they exhaust all characters. In particular
+\[
+ \sum_{u\in X}\beta(x,u)=
+ \begin{cases}n&\text{if }x=0,\\0&\text{otherwise}.\end{cases}
+\]
+The Fourier matrix $F=(\beta(x,u))_{x,u\in X}$ is a complex Hadamard matrix, meaning that its entries belong to $\T$ and $FF^*=nI$. For $X=\Z_n$ with $\beta(x,u)=w^{xu}$, where $w=e^{2\pi i/n}$, this is the usual matrix $F_n$.
+
+We shall keep track of the order of the variables. By perfection there is a unique additive automorphism $\nu$ of $X$ such that
+\[
+             \beta(x,y)=\beta(y,\nu x).
+\]
+Using this twice gives $\beta(x,y)=\beta(\nu x,\nu y)$, so $\nu$ is an isometry. Symmetry of the pairing means $\nu=I$. Put $W=F/\sqrt n$. Composing two transforms gives
+\[
+  (W^2f)(x)=\frac1n\sum_{y,u}\beta(u,\nu x+y)f(y)=f(-\nu x).
+\]
+Thus $W^2$ is a permutation matrix. For $n>1$ the order of $W$ is twice the order of $-\nu$, since each odd power is a permutation of the columns of $W$ and cannot be the identity.
+
+Take a set $Y$ of size $n$ and a matrix $S$ on $Y$ satisfying $SS^*=nI$. In particular each row and each column has mean square $1$. We equip all spaces of arrays with the scalar product $\langle B,C\rangle=\E B\bar C$, where $\E$ denotes the average over the indices.
+
+\begin{definition}
+For $U_S=(F\otimes S)/n$, we call
+\[
+ B(x,y)=\beta(x,\sigma(y))c(y),\qquad \sigma:Y\to X,\quad c:Y\to\T,
+\]
+a graph array. Its squared residual at $\lambda\in\T$ is $\delta_S=\|U_SB-\lambda B\|_2^2$.
+\end{definition}
+
+The term graph refers to the support after applying the first Fourier transform. The parameters of $B$ are uniquely determined. Indeed $c(y)=B(0,y)$, and dividing by this phase recovers the character in column $y$.
+
+\begin{proposition}\label{fibres}
+Put $Y_x=\{t\in Y:\sigma(t)=-\nu x\}$ and $h=1-\#\sigma(Y)/n$. We have
+\[
+ (U_SB)(x,y)=\sum_{t\in Y_x}c(t)S(y,t),\qquad
+ \E_y|(U_SB)(x,y)|^2=\#Y_x.
+\]
+In particular $h\le\delta_S$, and $|U_SB|=1$ pointwise if and only if $\sigma$ is bijective and $S$ is a complex Hadamard matrix.
+\end{proposition}
+
+\begin{proof}
+In the double sum defining the transform the sum over $u$ is
+\[
+ \frac1n\sum_{u\in X}\beta(x,u)\beta(u,\sigma(t))
+ =\frac1n\sum_{u\in X}\beta(u,\nu x+\sigma(t)).
+\]
+This gives the first formula, and the orthogonality of the columns of $S$ gives the second. An empty fibre contributes $1/n$ to the squared residual, since all the entries of $B$ have modulus $1$.
+
+If the transform has modulus $1$ everywhere then each fibre has size $1$. For a bijection, the row at $x=-\nu^{-1}\sigma(t)$ consists of the entries of column $t$ of $S$ multiplied by $c(t)$. This proves both implications.
+\end{proof}
+
+The eigenvalue condition also involves the phases of the transformed entries. In the spin interpretation of \cite{ct}, the energy per site at configurations $B$ and $\lambda B$ is $-\operatorname{Re}\,\langle U_SB,\lambda B\rangle$. Its excess over $-1$ is $\delta_S/2$. Let us compute this number without performing the double transform.
+
+\begin{theorem}\label{distance}
+For any graph array $B$ and any $\lambda\in\T$, define the matrix
+\[
+ M(y,t)=\lambda\overline{\beta(\sigma(y),\sigma(t))}c(y)\overline{c(t)}.
+\]
+Then $\delta_S=\|S-M\|_2^2$, even when the map $\sigma$ has repeated values.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{fibres}, each $t$ occurs at $x=-\nu^{-1}\sigma(t)$, so that
+\[
+ \begin{aligned}
+ \langle U_SB,\lambda B\rangle
+ &=\E_{y,t} S(y,t)c(t)\bar\lambda\,
+     \overline{\beta(-\nu^{-1}\sigma(t),\sigma(y))c(y)}\\
+ &=\E_{y,t} S(y,t)\overline{M(y,t)}.
+ \end{aligned}
+\]
+The four arrays $U_SB,\lambda B,S,M$ all have norm $1$. Subtracting twice the real part from $2$ gives the result.
+\end{proof}
+
+For a bijection $\sigma$, let $P$ take a function $f$ on $X$ to the function $f\circ\sigma$ on $Y$. With $C=\operatorname{diag}(c(y))$ we have
+\[
+ M=\lambda CP\bar F P^*C^* .
+\]
+Thus a graph eigenarray forces a rather particular equivalence between $S$ and $\bar F$. In an ordinary Hadamard equivalence one could use independent permutations and independent phases on the two sides.
+
+\section{Repeated labels}
+
+We keep $SS^*=nI$. We want to replace $\sigma$ by a bijection without increasing the residual too much. For instance, if two positions have the same label, the corresponding rows of $M$ agree up to a phase. The rows of $S$ are orthogonal. How well can they approximate these two proportional rows?
+
+\begin{lemma}\label{bessel}
+If $k$ positions have the same label, the sum of the mean squared errors of their rows is at least $2(k-\sqrt k)$. In particular
+\[
+ \delta_S\ge (4-2\sqrt2)h
+\]
+for $h=1-\#\sigma(Y)/n$.
+\end{lemma}
+
+\begin{proof}
+Use the averaged scalar product on rows. The $k$ rows of $M$ are multiples by phases of a common unit vector $v$. Let $s_1,\ldots,s_k$ be the corresponding rows of $S$. Bessel's inequality gives
+\[
+ \sum_{j=1}^k|\langle s_j,v\rangle|^2\le 1,\qquad
+ \sum_{j=1}^k|\langle s_j,v\rangle|\le\sqrt k.
+\]
+On expanding the squares we obtain the first bound. For $k\ge2$ we have
+\[
+ \frac{2(k-\sqrt k)}{k-1}=\frac{2\sqrt k}{\sqrt k+1}\ge 4-2\sqrt2.
+\]
+Sum over the nonempty fibres and divide by $n$, observing that the sum of $k-1$ over these fibres is $nh$.
+\end{proof}
+
+We will keep one position in each nonempty fibre and assign the missing labels to the remaining positions. Among the possible positions to keep, it is useful to choose the one with the least row error.
+
+\begin{theorem}\label{replace}
+We can make $\sigma$ bijective by changing exactly $nh$ labels. Keeping $\lambda$ and $c$ fixed increases the squared residual by at most $8h$. If we can choose new phases at the changed positions, the increase is at most $(2+\sqrt2)h$.
+\end{theorem}
+
+\begin{proof}
+In each nonempty fibre keep a row of least error. Let $L$ be the set of positions to which we give new labels. Then $\#L=nh$, and fewer changes cannot suffice. Write $M'$ for the new matrix. The only entries which can change belong to
+\[
+ P=(L\times Y)\cup(Y\times L),\qquad \Pr(P)=2h-h^2.
+\]
+We take all averages with the original denominator $n^2$. The rows and columns of $S$ have mean square $1$, so
+\[
+ \E 1_P |S|^2=2h-\E 1_{L\times L}|S|^2.
+\]
+Using $|S-M'|^2\le 2|S|^2+2$ on $P$ gives the first estimate.
+
+For the second estimate, choose the phases at the positions of $L$ independently and uniformly on $\T$. The expected value of $M'(y,t)$ is zero on $P$ off the diagonal. Put $\Delta_L=\{(y,y):y\in L\}$. The expected contribution of $P$ to the new squared error is therefore at most
+\[
+ \begin{aligned}
+ 4h-h^2-\E 1_{L\times L}|S|^2+2\E 1_{\Delta_L}|S|
+ &\le 4h-h^2+\E 1_{\Delta_L}(2|S|-|S|^2)\\
+ &\le 4h-h^2+h/n\le 4h .
+ \end{aligned}
+\]
+Here $2a-a^2\le1$ and either $h=0$ or $h\ge1/n$. Some choice of the new phases attains this bound or improves it.
+
+Finally, in every fibre of size $k\ge2$ at least half the old error belongs to the rows in $L$, by our choice of the retained row. Lemma~\ref{bessel} shows that these rows contributed at least $(2-\sqrt2)h$ before the change. They lie entirely in $P$. Subtraction gives the second estimate.
+\end{proof}
+
+We can now compare the two minima. In the notation of Theorem~\ref{distance}, let
+\[
+ m_S=\min_{\sigma,c,\lambda}\|U_SB-\lambda B\|_2^2,\qquad
+ d_S^2=\min_{\sigma\ {\rm bijective},\,c,\lambda}\|S-M\|_2^2.
+\]
+Both minima exist by compactness, since we have finitely many maps and compact tori of phases.
+
+\begin{corollary}\label{minima}
+We have $m_S\le d_S^2\le(5/2+\sqrt2)m_S$. If $m_S<(4-2\sqrt2)/n$, then $d_S^2=m_S$.
+\end{corollary}
+
+\begin{proof}
+The first inequality follows from Theorem~\ref{distance}. Applying Theorem~\ref{replace} to a minimizer and using Lemma~\ref{bessel} gives
+\[
+ d_S^2\le m_S+(2+\sqrt2)h
+ \le \left(1+\frac{2+\sqrt2}{4-2\sqrt2}\right)m_S.
+\]
+This proves the upper bound. In the last case the same lemma gives $nh<1$, hence $h=0$.
+\end{proof}
+
+\section{Normalized cocycles}
+
+Let us now put a group law on $Y$. We write this law multiplicatively, with unit $e$. A normalized circle-valued cocycle on $Y$ is a function $S:Y\times Y\to\T$ satisfying
+\[
+ S(e,y)=S(y,e)=1,\qquad S(y,t)S(yt,u)=S(y,tu)S(t,u).
+\]
+We call $S$ a cocyclic Hadamard matrix when in addition $SS^*=nI$. For cocyclic Butson matrices see Egan, Flannery and \'O Cath\'ain \cite{efo}, and for a general construction see Goldberger and Dula \cite{gd}.
+
+In the identity $S=M$ from Theorem~\ref{distance}, the row and column of $e$ have a special role. We start by determining what the normalization tells us about the continuous parameters. We write
+\[
+ K_\beta=\ker(1+\nu)=\{b\in X:\beta(b,x)\beta(x,b)=1\ \text{for all }x\in X\}.
+\]
+Thus $K_\beta$ consists of the labels fixed by the permutation of $W^2$. For a symmetric pairing this is the subgroup killed by $2$. For an alternating pairing, meaning $\beta(x,x)=1$ for every $x$, expansion at $x+y$ gives $K_\beta=X$.
+
+\begin{theorem}\label{normal}
+Suppose $S$ is a complex Hadamard matrix with $S(e,y)=S(y,e)=1$. Then $U_S$ has a graph eigenarray if and only if there is a bijection $A:Y\to X$ with $Ae=0$ and
+\[
+ S(y,t)=\overline{\beta(Ay,At)}.
+\]
+All graph eigenarrays and their eigenvalues are given by
+\[
+ \sigma(y)=Ay+b,\qquad c(y)=z\beta(Ay,b),\qquad \lambda=\beta(b,b)
+\]
+as $A$ ranges over these bijections, $b\in K_\beta$ and $z\in\T$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{fibres} gives bijectivity of $\sigma$. By Theorem~\ref{distance}, the eigenvalue equation is equivalent to
+\[
+ S(y,t)=\lambda\overline{\beta(\sigma(y),\sigma(t))}c(y)\overline{c(t)}.
+\]
+Put $b=\sigma(e)$, $Ay=\sigma(y)-b$ and $z=c(e)$. Evaluation at $(e,e)$ gives $\lambda=\beta(b,b)$, and evaluation at $(y,e)$ gives $c(y)=z\beta(Ay,b)$. At $(e,y)$ we now obtain
+\[
+ 1=\overline{\beta(Ay,b)\beta(b,Ay)}=\overline{\beta(Ay,b+\nu b)}.
+\]
+Since $A$ is onto, perfection gives $b+\nu b=0$. Substituting these parameters cancels the phase factors and gives the formula for $S$. The same substitution proves the converse.
+\end{proof}
+
+This result only uses a distinguished point of $Y$. We can also determine the number of solutions without using multiplication on $Y$. Let $O(X,\beta)$ be the group of additive automorphisms preserving the pairing.
+
+\begin{proposition}\label{count}
+If there is a solution, the number of graph eigenarrays up to multiplication by a global phase is
+\[
+ \#O(X,\beta)\cdot\#K_\beta.
+\]
+The only possible eigenvalues are $1$ and $-1$. Either all the arrays have eigenvalue $1$, or the two signs occur equally often.
+\end{proposition}
+
+\begin{proof}
+Given two bijections $A,A'$ as in Theorem~\ref{normal}, the permutation $P=A'A^{-1}$ preserves $\beta$. For $x,u,v\in X$ we have
+\[
+ \beta(P(x+u),Pv)=\beta(x+u,v)=\beta(Px+Pu,Pv).
+\]
+Thus $P$ is additive. Conversely any $P\in O(X,\beta)$ gives another solution $PA$. The label map determines $b$ and $A$, which proves the count. Finally $b\mapsto\beta(b,b)$ is a character on $K_\beta$, since its cross term at $b,b'$ is $\beta(b,b')\beta(b',b)=1$. Taking $b=b^\prime$ in this identity gives $\beta(b,b)^2=1$. A nontrivial such character has a kernel of index $2$.
+\end{proof}
+
+For instance, take $X=\Z_2$ with the usual pairing and $S=F_2$. With $c(0)=1$ we obtain exactly the two eigenarrays
+\[
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ \begin{pmatrix}1&-1\\-1&-1\end{pmatrix},
+\]
+with eigenvalues $1$ and $-1$, respectively. For groups of odd order the eigenvalue is always $1$.
+
+In particular the count has an operator interpretation,
+\[
+                 \#O(X,\beta)\cdot\operatorname{Tr}(W^2),
+\]
+since the trace counts fixed points. One can also find the translations without knowing $A$ explicitly. If a solution exists, then $Ay\in K_\beta$ exactly when $S(y,t)S(t,y)=1$ for every $t$. The sign at this translation is the diagonal entry $S(y,y)$, since it is real.
+
+\section{The geometry of the unitization}
+
+Let us start with the construction which produces the group. In the case of matrices we take a space of strictly upper triangular matrices closed under multiplication, and translate it by the identity. Multiplication and inversion then stay inside this translate. Only the fact that sufficiently long products vanish is being used here.
+
+\begin{definition}
+A ring $R$ on an abelian group $X$ is an associative biadditive product $(x,y)\mapsto xy$. We denote by $R^j$ the additive span of the products of $j$ elements. The ring is called nilpotent if $R^k=0$ for some $k$. A pairing $\beta$ on $X$ is called invariant if
+\[
+                        \beta(xy,z)=\beta(x,yz)
+\]
+for all $x,y,z\in R$.
+\end{definition}
+
+Thus $R^k=0$ means that $x_1\ldots x_k=0$ with the factors chosen independently. The powers are ideals and form a decreasing sequence, since we can always multiply two successive factors first. A nonzero nilpotent ring cannot have a unit.
+
+The unitization is the additive group $\widetilde R=\Z1\oplus R$, with multiplication extended by distributivity and $1$ acting as the identity. There is a projection onto the scalars
+\[
+              \pi:\widetilde R\to\Z,\qquad m1+x\mapsto m .
+\]
+For an algebra over a field we can use that field as the scalars. In this picture the fibre over $0$ is a vector space, and the fibre over $1$ is a parallel affine hyperplane. Each point $1+x$ in the second fibre has displacement $x$ from its distinguished point $1$.
+
+\begin{lemma}\label{circle}
+For a finite ring $R$, the whole fibre $1+R$ consists of units if and only if $R$ is nilpotent. In this case
+\[
+          1+R=\ker(\pi:\widetilde R^\times\to\Z^\times)
+\]
+is a group of order $\#R$, called the adjoint group of $R$.
+\end{lemma}
+
+\begin{proof}
+If $R^k=0$ we have $(1+x)^{-1}=\sum_{j=0}^{k-1}(-x)^j$. The assertion about the kernel follows by taking the scalar part.
+
+Conversely, put $n=\#R$. If $x_1\ldots x_n\ne0$, its $n$ initial products
+\[
+                 x_1,\quad x_1x_2,\quad\ldots,\quad x_1\ldots x_n
+\]
+are all nonzero. Two must agree, since there are only $n-1$ nonzero elements. Thus $a=ab$ for a nonzero initial product $a$ and the product $b$ of the intervening factors. Now $a(1-b)=0$, which is impossible since $1-b$ is invertible. This proves $R^n=0$.
+\end{proof}
+
+For comparison, in the unitization of $C_0(\R^k)$ the projection is evaluation at infinity on the sphere. The fibre over $1$ consists of functions taking the value $1$ there. In our setting nilpotence makes this whole fibre invertible. A nilpotent $C^*$-algebra itself would be zero, by applying the norm identity to powers of $x^*x$.
+
+Let us look at the action of $1+h$ on the affine hyperplane. Left multiplication sends $1$ to $1+h$ and carries a displacement $z$ to $(1+h)z$. On the right a displacement $x$ becomes $x(1+h)$. The condition of invariance says precisely that
+\[
+                \beta(x(1+h),z)=\beta(x,(1+h)z).
+\]
+Thus one can move a translation from one side of the pairing to the other, provided one works with displacements. This observation gives the converse construction.
+
+\begin{theorem}\label{ring}
+Let $*$ be a group law on $X$ with identity $0$. For $h\in X$ put
+\[
+              L_hz=h*z-h,\qquad R_hx=x*h-h .
+\]
+The following conditions are equivalent.
+\begin{enumerate}
+\item The matrix $S(x,z)=\overline{\beta(x,z)}$ is a cocycle for $*$.
+\item The translations are affine, and their linear parts satisfy $\beta(R_hx,z)=\beta(x,L_hz)$ for all $x,h,z$.
+\item There is a nilpotent ring on $X$ with invariant pairing $\beta$ such that $1+(x*z)=(1+x)(1+z)$ for all $x,z$.
+\end{enumerate}
+Under these conditions the ring is unique, and $B(x,y)=\beta(x,y)$ is a graph eigenarray with eigenvalue $1$.
+\end{theorem}
+
+\begin{proof}
+Taking conjugates, the cocycle identity becomes
+\[
+                  \beta(x,h)\beta(x*h,z)=\beta(x,h*z)\beta(h,z).
+\]
+Moving the two factors involving $h$ alone in one slot gives exactly
+\[
+                        \beta(R_hx,z)=\beta(x,L_hz).
+\]
+For fixed $h,z$ the right hand side is a character of $x$. Varying $z$ and using perfection shows that $R_h$ is additive. The same argument in the other variable gives additivity of $L_h$. Both are permutations, proving the equivalence of the first two conditions.
+
+The change in a displacement under translation determines the product. Set
+\[
+           xh=(R_h-I)x=(L_x-I)h .
+\]
+The two descriptions give the two distributive laws, and subtracting the identity in the adjointness relation gives invariance. To check associativity, extend the product to $\Z1\oplus X$ by adjoining an identity. In coordinates the rule reads
+\[
+                 (1+x)(1+h)=1+(x+h+xh)=1+(x*h).
+\]
+The associator is triadditive and vanishes if one entry is $1$. Thus its value at $x,h,z$ is its value at $1+x,1+h,1+z$, which is zero by associativity of $*$. This proves associativity everywhere. Inverses for $*$ give inverses in the fibre, so Lemma~\ref{circle} gives nilpotence.
+
+Conversely the translations in $1+R$ have the linear parts computed above. This proves the equivalence and also uniqueness. The last assertion follows from Theorem~\ref{normal} with $A$ the identity and $b=0$.
+\end{proof}
+
+This proves Theorem A. The two affine actions are related to the theory of braces of Rump \cite{rump} and to the regular subgroups studied by Caranti, Dalla Volta and Sala \cite{cds}. The Fourier pairing supplies the adjointness relation between them.
+
+For a normalized cocycle as in Theorem~\ref{normal}, take $Ay*At=A(yt)$. We obtain the isomorphism $y\mapsto1+Ay$ of Theorem D. Changing the bijection $A$ amounts to an additive isometry carrying one product to the other.
+
+Here is the operator version of the argument. For a permutation $J$ write $P_J e_x=e_{Jx}$ on the standard basis of $\ell^2(X)$. Under the conditions of Theorem~\ref{ring} we have
+\[
+                       W P_{L_h} W^*=P_{R_h}^{-1}.
+\]
+Indeed the $x,z$ entry of $W P_{L_h}$ is $n^{-1/2}\beta(x,L_hz)=n^{-1/2}\beta(R_hx,z)$. Thus the Fourier transform interchanges the two linear actions. The automorphism $\nu$ appearing in its square acts on the ring itself.
+
+\begin{proposition}\label{nu}
+For a finite ring with a perfect invariant pairing we have $\nu(xy)=(\nu x)(\nu y)$. Thus if the ring is nilpotent the permutation $1+x\mapsto1+\nu x$ is a group automorphism.
+\end{proposition}
+
+\begin{proof}
+Using invariance twice and the definition of $\nu$, we find
+\[
+ \begin{aligned}
+ \beta(z,\nu(xy))&=\beta(xy,z)=\beta(x,yz)=\beta(yz,\nu x)\\
+ &=\beta(y,z\,\nu x)=\beta(z\,\nu x,\nu y)=\beta(z,(\nu x)(\nu y)).
+ \end{aligned}
+\]
+Perfection gives the result.
+\end{proof}
+
+Let us work out the example of order $4$. Take the ideal $R=(t)$ in $\F_2[t]/(t^3)$. Identifying $at+bt^2$ with $(a,b)$ gives
+\[
+ R=\F_2^2,\qquad (a,b)(c,d)=(0,ac),\qquad R^2=\F_2t^2,\qquad R^3=0.
+\]
+For the pairing, take the coefficient of $t^3$ in the product of the representatives of degree at most $2$, before reduction modulo $t^3$. Thus
+\[
+                \beta((a,b),(c,d))=(-1)^{ad+bc}.
+\]
+It is symmetric and perfect. Pairing $(a,b)(c,d)$ with $(s,r)$ gives $(-1)^{acs}$, unchanged if we pair $(a,b)$ with $(c,d)(s,r)$ instead.
+
+The successive powers of $1+t$ are $1+t,1+t^2,1+t+t^2,1$. Thus in the order $0,t,t^2,t+t^2$ we get the cocyclic matrix on $\Z_4$
+\[
+ S=\begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix}.
+\]
+This is also a Fourier matrix on $\Z_2^2$. Every permutation of the $3$ nonzero elements preserves $\beta$. Proposition~\ref{count} gives $6\cdot4=24$ graph eigenarrays up to phase, all with eigenvalue $1$.
+
+\section{The obstruction for symmetric pairings}
+
+How small can a noncommutative example be? There is an obvious candidate. Take the ring of strictly upper triangular matrices over $\F_p$, given by
+\[
+ H=\left\{\begin{pmatrix}0&a&c\\0&0&b\\0&0&0\end{pmatrix}
+             \ \middle|\ a,b,c\in\F_p\right\}.
+\]
+We have $H^2=\F_p e_{13}$ and $H^3=0$, where $e_{ij}$ are the matrix units. Its adjoint group is the Heisenberg group. In displacement coordinates its law is
+\[
+ (a,b,c)\circ(a',b',c')=(a+a',b+b',c+c'+ab').
+\]
+So why does this example of order $p^3$ fail? For any invariant pairing and any $x\in H$ we would have
+\[
+ \beta(e_{13},x)=\beta(e_{12}e_{23},x)=\beta(e_{12},e_{23}x)=1.
+\]
+Thus $e_{13}$ is orthogonal to the whole ring, so the pairing cannot be perfect.
+
+Let us see how much room is needed for a perfect pairing. Throughout this section $R$ is a finite nilpotent ring. We first record a consequence of the decreasing sequence of powers. If $R^j=R^{j+1}$, multiplication by $R$ shows that all subsequent powers agree, so $R^j=0$.
+
+\begin{lemma}\label{nil}
+If the additive group $R/R^2$ is cyclic, then $R$ is commutative.
+\end{lemma}
+
+\begin{proof}
+Let $u$ generate $R$ modulo $R^2$. Write $x_i=m_i u+y_i$ with $m_i\in\Z$ and $y_i\in R^2$. On multiplying we obtain
+\[
+ x_1\ldots x_j-m_1\ldots m_j u^j\in R^{j+1}.
+\]
+Thus $u^j$ generates $R^j/R^{j+1}$. Starting at $j=1$ and continuing until the powers vanish, we see that every element is an integral linear combination of powers of $u$. These commute.
+\end{proof}
+
+Suppose now that $\beta$ is a symmetric perfect invariant pairing. Write $Z$ for the center of the ring and $K$ for the additive subgroup generated by $[x,y]=xy-yx$. We write $L^\perp=\{x:\beta(x,L)=1\}$ for the orthogonal of an additive subgroup $L$.
+
+\begin{lemma}\label{triple}
+We have $Z=K^\perp$. If the additive group of $R$ has prime power order and the ring is noncommutative, then $\#K\ge p^3$, where $p$ is the underlying prime.
+\end{lemma}
+
+\begin{proof}
+Invariance and symmetry give
+\[
+ \beta([x,y],z)=\frac{\beta(x,yz)}{\beta(y,zx)}
+ =\beta(x,[y,z]).
+\]
+By perfection, $x$ is orthogonal to $K$ exactly when $[x,y]=0$ for every $y$. Moreover $(x,y,z)\mapsto\beta([x,y],z)$ is multiplicative in each additive variable, cyclically invariant, and equal to $1$ whenever two variables agree. Hence it induces an alternating tricharacter on $R/Z$.
+
+In the noncommutative case this tricharacter is nontrivial. On a group generated by at most $2$ elements such a tricharacter is trivial, by expansion on generators. Thus $R/Z$ requires at least $3$ generators. Finally $\#K=\#(R/Z)$, since $K^\perp$ corresponds to the characters of $R/K$. This proves the claim.
+\end{proof}
+
+We already have $\#R^2\ge p^3$ and $\#(R/R^2)\ge p^2$ for a noncommutative ring of prime power order. To exclude equality in both estimates we need a small observation about associative products.
+
+\begin{lemma}\label{rankone}
+Suppose $V=R/R^2$ is an $\F_p$-vector space, $\#(R^2/R^3)=p$ and $R^3\ne0$. Then $xy=yx$ modulo $R^3$ for all $x,y$.
+\end{lemma}
+
+\begin{proof}
+Choose $a\in R^2$ generating $R^2/R^3$. For $x,y\in V$, using arbitrary lifts on the left, write
+\[
+ xy=B(x,y)a\ \ (R^3)
+\]
+with $B$ a nonzero bilinear form. We have $R^3/R^4\ne0$ by nilpotence. This quotient is killed by $p$, since $pR\subset R^2$, and is spanned both by the classes of $az$ and by those of $xa$. Choose a nonzero linear functional $f$ on it. Put $l(z)=f(az)$ and $r(x)=f(xa)$, so both forms are nonzero. Associativity gives
+\[
+ B(x,y)l(z)=B(y,z)r(x).
+\]
+Taking $l(z_0)=1$ yields $B(x,y)=r(x)q(y)$ with $q(y)=B(y,z_0)$. Substituting this expression back and canceling a nonzero $r(x)$ gives $q(y)l(z)=r(y)q(z)$. Thus $q$ is proportional to $r$, and $B$ is symmetric.
+\end{proof}
+
+We can now obtain the bound without any assumption on the exponent of the additive group.
+
+\begin{theorem}\label{lower}
+Let $R$ be a finite nilpotent ring with a symmetric perfect invariant pairing. If its adjoint group is nonabelian, then $p^6$ divides $\#R$ for some prime $p$.
+\end{theorem}
+
+\begin{proof}
+The primary components of the additive group are ideals, by biadditivity. Products between different components vanish, being killed by relatively prime integers. The components are also orthogonal for the same reason. Thus the ring is a direct product with perfect pairings on the factors. Each factor is nilpotent and its adjoint group is a direct factor of $1+R$.
+
+The products $(1+x)(1+y)$ and $(1+y)(1+x)$ differ by $xy-yx$, so some primary component is noncommutative. Call this component $R$ again, and let its order be a power of $p$. Lemmas~\ref{nil} and \ref{triple} give
+\[
+ \#(R/R^2)\ge p^2,\qquad \#R^2\ge\#K\ge p^3.
+\]
+Suppose its order is $p^5$. We must have $R/R^2\simeq\F_p^2$ and $K=R^2$. Modulo $R^3$ the commutator is an alternating biadditive map on $R/R^2$. Consequently $R^2/R^3$ is generated by the commutator of two basis elements, and has order at most $p$. It is nonzero by nilpotence, so its order is $p$ and $\#R^3=p^2$.
+
+Now Lemma~\ref{rankone} says that all commutators vanish modulo $R^3$. This contradicts $K=R^2$ and proves the theorem.
+\end{proof}
+
+For comparison, when $R$ is an $\F_p$-algebra the bound can also be recovered from results on symmetric local algebras. Indeed, write $\beta(x,y)=w^{b(x,y)}$ for $w=e^{2\pi i/p}$ and adjoin a unit and a socle element $s$. On $\F_p1\oplus R\oplus\F_p s$ set
+\[
+ x*y=xy+b(x,y)s,\qquad s*R=R*s=0,\qquad s*s=0.
+\]
+Associativity follows from the invariance of $b$. The coefficient of $s$ in a product gives a symmetric nondegenerate pairing, and $R\oplus\F_p s$ is a nilpotent ideal of codimension $1$. A noncommutative symmetric local algebra of this kind has dimension at least $8$, by the center bound recalled by Brenner and K\"ulshammer \cite[Theorem 5.6]{bk} and the codimension estimate for the center. For the latter, use the alternating form on $R/Z$ in Lemma~\ref{triple}. One can extend scalars to the algebraic closure, since the nilpotent ideal still has codimension $1$. The argument above also handles additive groups of higher exponent.
+
+\section{Symmetric examples at the minimum}
+
+We begin with the symmetric part of Theorem B. In the first construction $V=\F_p^3$, with dual $V^*$, and $X=V\oplus V^*$. Put $w=e^{2\pi i/p}$ and
+\[
+ \beta((v,f),(u,g))=w^{f(u)+g(v)}.
+\]
+This pairing is symmetric and perfect. A convenient way to obtain an invariant product is to use a trilinear form on $V$ which is unchanged by cyclic permutation, as in the dual space constructions of Bordemann \cite{bo}.
+
+\begin{theorem}\label{construct}
+For every prime $p$ there is a noncommutative nilpotent ring of order $p^6$ with a symmetric perfect invariant pairing. One can take
+\[
+ (v,f)(u,g)=(0,\tau(v,u,\cdot)),\qquad
+ \tau(v,u,s)=v_1u_2s_3+v_2u_3s_1+v_3u_1s_2
+\]
+on $V\oplus V^*$ with the pairing above.
+\end{theorem}
+
+\begin{proof}
+The subspace $V^*$ annihilates the ring on both sides, so all triple products vanish. This gives associativity, and $(1+x)^{-1}=1-x+x^2$. The pairing identity is exactly
+\[
+ w^{\tau(v,u,s)}=w^{\tau(u,s,v)}.
+\]
+Finally $e_1e_2=e_3^*$ and $e_2e_1=0$ in the standard bases. This gives noncommutativity in every characteristic.
+\end{proof}
+
+By Theorem~\ref{ring} the formula $S(x,y)=\overline{\beta(x,y)}$ gives the desired cocyclic Hadamard matrix. For $n=p^6m$ take the direct product with $\Z_m$ equipped with the zero ring product and its usual Fourier pairing. The resulting adjoint group is still nonabelian. Together with Theorem~\ref{lower} this proves the symmetric part of Theorem B.
+
+We can now see what became of the triangular matrices of Section 5. The only nonzero products of basis vectors in this construction are
+\[
+                 e_1 e_2=e_3^*,\qquad e_2 e_3=e_1^*,\qquad e_3 e_1=e_2^* .
+\]
+Sending $e_{12},e_{23},e_{13}$ to $e_1,e_2,e_3^*$ respectively identifies $H$ with a subring. In $H$ the element $e_{13}$ was necessarily orthogonal to the entire ring. In the larger ring it pairs nontrivially with $e_3$, since
+\[
+        \beta(e_1e_2,e_3)=\beta(e_3^*,e_3)=w=\beta(e_1,e_2e_3).
+\]
+The same computation with cyclically permuted indices accounts for the two other products. Thus the Heisenberg group occurs as a subgroup of the adjoint group of order $p^6$.
+
+There is some freedom concerning the additive group and the pairing. In fact one can describe all the examples of order $p^6$ with vanishing triple products. Write $Ann(R)$ for the elements annihilating the ring on both sides.
+
+\begin{proposition}\label{cube}
+Suppose $\#R=p^6$, $R^3=0$, and $R$ is noncommutative with a symmetric perfect invariant pairing. Then
+\[
+ L=R^2=Ann(R)=L^\perp,\qquad V=R/L\simeq\F_p^3.
+\]
+In these coordinates the product is determined by a cyclic trilinear form $\tau$ on $V$ via
+\[
+ \beta(xy,z)=w^{\tau(\bar x,\bar y,\bar z)}
+\]
+where bars denote reduction modulo $L$. Conversely this construction works on any paired additive group with such a subgroup $L$, provided $\tau$ is cyclic and asymmetric in its first two variables.
+\end{proposition}
+
+\begin{proof}
+Invariance and perfection give $(R^2)^\perp=Ann(R)$. Indeed $\beta(a,xy)=1$ for every $x,y$ is equivalent to $ax=0$ for every $x$, and by symmetry also to $ya=0$ for every $y$. We have
+\[
+ K\subset R^2\subset Ann(R)\subset Z.
+\]
+By Lemma~\ref{triple}, $\#K\ge p^3$ and $\#Z\le p^3$, so all inclusions are equalities. The quotient $R/Z$ has order $p^3$ and requires $3$ generators, hence it is elementary abelian.
+
+Now $L$ pairs perfectly with $V$, so each product in $L$ is determined by a linear functional on $V$. Both inputs can also be taken modulo $L$, giving the form $\tau$. Invariance is cyclic symmetry, and failure of commutativity is asymmetry in the first two places. Conversely the displayed identity defines a unique product in $L$ for each pair of inputs. Biadditivity is immediate, all triple products vanish and the same computation gives the invariant pairing.
+\end{proof}
+
+For the sign matrix in the Introduction take $X=\F_2^6$ with $\beta(x,y)=(-1)^{x\cdot y}$. The subgroup spanned by $e_1+e_2,e_3+e_4,e_5+e_6$ is its own orthogonal. Apply Proposition~\ref{cube} with the form in Theorem~\ref{construct}. This gives exactly $F_2^{\otimes6}$, with the usual dot product. Larger $k$ follow by adding factors with zero product.
+
+For an example with elements of order $p^2$, put $X=\Z_{p^2}^3$ and $L=pX$. With $\beta(x,y)=\exp(2\pi i\,x\cdot y/p^2)$ we again have $L=L^\perp$. The same form now gives the product
+\[
+ xy=p(x_2y_3,x_3y_1,x_1y_2)\ \ (p^2).
+\]
+Thus we can use the conjugate of $F_{p^2}^{\otimes3}$ for every prime $p$.
+
+\medskip
+\noindent\textit{Alternating words.} The restriction $R^3=0$ in Proposition~\ref{cube} matters. Let us use two letters $a,b$ and keep the alternating words of lengths $1,2,3$. Consider the space over $\F_p$ with basis
+\[
+ a,\quad b,\quad ab,\quad ba,\quad aba,\quad bab.
+\]
+Multiply by concatenation, giving zero if the result is too long or contains two equal consecutive letters. For instance $a(ba)=aba$, whereas $a(ab)=0$.
+
+\begin{proposition}\label{words}
+This multiplication defines a noncommutative nilpotent ring with $R^3\ne0$ and $R^4=0$. A symmetric perfect invariant pairing is given by
+\[
+ \beta(u,v)=w^{b(u,v)}
+\]
+where the bilinear form $b$ on basis words is $1$ if their concatenation is $abab$ or $baba$, and $0$ otherwise.
+\end{proposition}
+
+\begin{proof}
+Once a word is discarded, every word containing it is also discarded. This proves associativity. We have $(1+x)^{-1}=1-x+x^2-x^3$, and $ab\ne ba$. The word $aba$ belongs to $R^3$, whereas every product of $4$ letters vanishes.
+
+The matrix of the form pairs $a$ with $bab$, $b$ with $aba$, and each of $ab,ba$ with itself, with no other nonzero entries. Thus the form is symmetric and perfect. On three basis words $u,v,s$, both $b(uv,s)$ and $b(u,vs)$ are $1$ precisely when the full concatenation is $abab$ or $baba$. In this case both partial concatenations survive. Otherwise both values are zero.
+\end{proof}
+
+Here two constructions with the same order and the same additive group give different rings. For odd $p$ they give different adjoint groups as well. In the trilinear construction the group commutators are central, since $R^2$ annihilates the ring. In the word construction the group commutator of $1+a,1+b$ is $1+ab-ba$ modulo $R^3$. Its commutator with $1+a$ is $1+2aba$, so for odd $p$ the group has class $3$. Indeed the first commutator calculation follows by expanding the inverses modulo $R^3$, and in the second calculation all terms of degree $4$ disappear.
+
+For $p=2$ the paired spaces themselves distinguish the two constructions. The form on $V\oplus V^*$ is alternating, whereas the word $ab$ pairs with itself to give $1$ in the exponent. By Proposition~\ref{count}, in the first case every graph eigenarray has eigenvalue $1$, and in the second case half have eigenvalue $-1$.
+
+Let us compare the powers in these examples. The word construction gives
+\[
+ R^2=\mathrm{span}\{ab,ba,aba,bab\},\qquad R^3=\mathrm{span}\{aba,bab\}.
+\]
+In the trilinear construction $R^2=V^*$ and $R^3=0$. Thus the difference is already visible in the number of additive generators needed modulo $R^2$. For $p=2$ we obtain the following table, including the two smaller examples of Sections 4 and 5.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Ring & $\#R$ & $\#R^2$ & $\#R^3$ & $\#R^4$\\
+\midrule
+The ideal $(t)$ modulo $t^3$ & $4$ & $2$ & $1$ & $1$\\
+Strictly upper triangular matrices & $8$ & $2$ & $1$ & $1$\\
+Cyclic trilinear form & $64$ & $8$ & $1$ & $1$\\
+Alternating words & $64$ & $16$ & $4$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An entry $1$ denotes the zero ideal. The last two rows distinguish the rings even in characteristic $2$, where the commutator $2aba$ vanishes.
+
+\section{The annihilator and the quotient}
+
+We now allow an arbitrary perfect invariant pairing. The commutator need no longer give an alternating tricharacter. We can still measure the space occupied by the products, using the elements which annihilate the ring. As before all rings are finite and nilpotent. We write
+\[
+ N=Ann(R)=\{x:xR=Rx=0\},\qquad \widehat X=Hom(X,\T).
+\]
+There are a priori two orthogonals of an additive subgroup. For the powers of the ring they agree, since $\nu$ carries each power to itself by Proposition~\ref{nu}.
+
+\begin{lemma}\label{ann}
+The left and right annihilators of $R$ agree, and
+\[
+             N=(R^2)^\perp,\qquad R^2=N^\perp,\qquad
+             R^2\simeq\widehat{R/N}
+\]
+as additive groups in the last identification. If $R$ is noncommutative, the quotient $R/(N+R^2)$ is noncyclic.
+\end{lemma}
+
+\begin{proof}
+We have $\beta(x,R^2)=1$ precisely when $\beta(xR,R)=1$, that is, when $xR=0$. Likewise $\beta(R^2,x)=1$ means $Rx=0$. These conditions agree since $\beta(R^2,x)=\beta(x,\nu R^2)$. Taking the orthogonal twice gives the second equality. Pairing an element of $R^2$ with $R/N$ identifies $R^2$ with the full dual, by perfection and the equality of orders.
+
+Suppose that $u$ generates $R$ modulo $N+R^2$. Apply the proof of Lemma~\ref{nil} to $R/N$. Every element of $R$ is a polynomial in $u$ without constant term, up to an element of $N$. Such elements commute, as the errors annihilate every factor.
+\end{proof}
+
+This lemma already gives the general lower bound. If a primary component is noncommutative, its order is at least $p^4$. Indeed both $R/R^2$ and $R/N$ have at least $p^2$ elements, and $\#R^2=\#(R/N)$. We can say much more in the case of equality.
+
+\begin{theorem}\label{minimal}
+If $R$ is noncommutative of order $p^4$ with a perfect invariant pairing, then
+\[
+  R^2=N=N^\perp,\qquad R^3=0,\qquad V=R/N\simeq\F_p^2 .
+\]
+In particular $R^2$ is the dual plane $V^*$ and the additive group of $R$ has exponent dividing $p^2$.
+\end{theorem}
+
+\begin{proof}
+Both estimates are equalities, so $N$ and $R^2$ have order $p^2$. The last assertion of Lemma~\ref{ann} forces $N+R^2$ to have order at most $p^2$. Thus the two subgroups coincide, and $R/N$ is noncyclic of order $p^2$. The identification of the dual uses $w=e^{2\pi i/p}$ to write the characters of $V$ in the form $w^f$ for $f\in V^*$. Finally $pR\subset N$ and $pN=0$.
+\end{proof}
+
+Before going to coordinates on the plane, let us return to the symmetric minimum. At order $p^6$ the two constructions of Section 6 have different sequences of powers. In fact they exhaust the possibilities for these sequences.
+
+\begin{theorem}\label{shapes}
+For a noncommutative nilpotent ring of order $p^6$ with a symmetric perfect invariant pairing, exactly one of the following holds.
+\begin{enumerate}
+\item We have $R^2=N$ of order $p^3$ and $R^3=0$.
+\item We have $\#R^2=p^4$, $R^3=N$ of order $p^2$ and $R^4=0$.
+\end{enumerate}
+In the second case the three successive quotients of the powers are planes over $\F_p$.
+\end{theorem}
+
+\begin{proof}
+As in Section 5, $K$ denotes the additive span of the commutators and $Z$ the center. Lemmas~\ref{nil} and \ref{triple} give $p^3\le\#K\le\#R^2\le p^4$.
+
+Suppose first $\#R^2=p^3$. Then $K=R^2$, so $Z=N$ and $Q=R/N\simeq\F_p^3$ by the alternating tricharacter argument. Lemma~\ref{ann} gives $\dim Q^2\le1$. If $Q^2$ is a line, write $xy=B(x,y)v$ modulo $N$ for a generator $v$ of this line. Associativity in $R$ gives
+\[
+                  B(x,y)vz=B(y,z)xv .
+\]
+Here the products take values in $R^2$, which is elementary abelian by duality with $Q$. Choose a functional nonzero on some $vz$, possible since $v\notin N$. Applying it and arguing as in Lemma~\ref{rankone} makes $B$ symmetric. But the commutators span $R^2$, contradicting $Q^2\ne0$. Thus $R^2\subset N$ and equality follows by order.
+
+Suppose now $\#R^2=p^4$. The quotient $V=R/R^2$ is a plane. Every $R^i/R^{i+1}$ is killed by $p$ since $pR\subset R^2$. The image of $K$ modulo $R^3$ is generated by a single commutator of basis lifts, so $\#R^3\ge p^2$.
+
+If $\#R^3=p^3$, the proof of Lemma~\ref{rankone} gives a rank one symmetric product modulo $R^3$. Choose a basis lift $a$ with $a^2$ spanning $R^2/R^3$ and complete it by $b$ modulo $R^2$. Each word of length $i\ge2$ is a multiple of $a^i$ modulo $R^{i+1}$, by replacing pairs from left to right modulo $R^3$. Thus $R^2$ is additively spanned by $a^2,\ldots,a^5$ and $R^5$ has order $p$. In particular $ab,ba$ commute with $a$, whence
+\[
+                  a(ab-ba)=(ab)a-a(ba)=0.
+\]
+Only elements of $R^5$ in $R^2$ can be killed by multiplication by $a$, since this multiplication is an isomorphism between consecutive nonzero layers starting at degree two. Thus $[a,b]\in R^5$. Modulo $R^5$ the ring is generated by two commuting elements, contradicting $\#K\ge p^3$.
+
+We have proved $\#R^3=p^2$. If $R^4\ne0$ then $R^3/R^4$ and $R^4$ both have order $p$ and $R^5=0$. In chosen bases let $T$ describe the triple product on $V$ modulo $R^4$. The two ways of multiplying a triple by a fourth factor give nonzero linear forms $l,r$ with
+\[
+              T(x,y,z)l(t)=r(x)T(y,z,t).
+\]
+For $l(t_0)=1$, three substitutions give $T(x,y,z)=r(x)r(y)r(z)T(t_0,t_0,t_0)$. Thus $R^2$ commutes with $R$ modulo $R^4$. The commutator modulo $R^4$ now factors through the plane $V$, so its image spans at most $p$ elements. This gives $\#K\le p^2$, again impossible.
+
+Consequently $R^4=0$, so $R^3\subset N$ and equality follows by order. The three layers each have order $p^2$ and are killed by $p$, as asserted.
+\end{proof}
+
+There is a common description of the two cases. One needs to record how a product, viewed as a functional, projects back to the quotient. Write $\beta(x,y)=\exp(2\pi i[x,y]_\beta)$ with exponents in $\Q/\Z$.
+
+
+Fix a symmetric perfectly paired abelian group $X$ of order $p^6$. Choose $N\subset X$ of order $p^3$ or $p^2$, put $Q=X/N$ and write $\pi:X\to Q$ for the projection. Define $j:Hom(Q,\Q/\Z)\to N^\perp$ by $[jf,x]_\beta=f(\pi x)$ and put $D=\pi j$.
+
+\begin{proposition}\label{reduction}
+All noncommutative nilpotent products with this pairing invariant and annihilator $N$ are given by $xy=jm(\pi x,\pi y)$, where $m(u,v)=\tau(u,v,\cdot)$ spans the dual as $u,v$ vary. Here $\tau:Q^3\to\Q/\Z$ is cyclic and triadditive, asymmetric in the first two places, and
+\[
+ m(Dm(u,v),s)=m(u,Dm(v,s)),\qquad Dm(Dm(u,v),s)=0
+\]
+for all $u,v,s\in Q$. Equivalence is by isometries carrying one subgroup and form to the other.
+\end{proposition}
+
+\begin{proof}
+Given the product, take $\tau(\pi x,\pi y,\pi z)=[xy,z]_\beta$. Lemma~\ref{ann} gives independence of lifts and the spanning property. Invariance and symmetry give cyclicity. The two equations express associativity and $R^3\subset N$ by Theorem~\ref{shapes}. Conversely these equations give associativity and $R^4=0$, since $N$ kills the ring. Cyclicity gives invariance and the spanning condition gives $R^2=N^\perp$, hence $Ann(R)=N$. The construction recovers both the product and the form, proving the equivalence assertion.
+\end{proof}
+
+For the first case of Theorem~\ref{shapes}, $D=0$ and we recover Proposition~\ref{cube}. In the second case the image of $D$ is the middle plane $R^2/R^3$. We leave the enumeration of the symmetric orbits open.
+
+\section{A plane and its dual}
+
+At order $p^4$ the two spaces we need are a plane and its dual. This makes it possible to give all the examples explicitly. Put $V=R/R^2$ and identify $R^2$ with $V^*$ as in Theorem~\ref{minimal}. A vector and a lift to $R$ will be denoted by the same letter when the formula is independent of the lift. The automorphism $\nu$ induces a linear map $T$ on $V$. We have
+\[
+ \beta(f,x)=w^{f(x)},\qquad \beta(x,f)=w^{f(Tx)},\qquad
+ \beta(f,g)=1\qquad(f,g\in V^*,\ x\in V).
+\]
+Thus $T$ measures the difference between the two ways of evaluating a functional.
+
+\begin{proposition}\label{twisted}
+In these coordinates the product is determined by the trilinear form
+\[
+           \tau(x,y,z)=(xy)(z),\qquad
+           \tau(x,y,z)=\tau(y,z,Tx).
+\]
+Conversely, let $X$ be a paired abelian group with a subgroup $V^*$ and quotient $V$ as above. Every trilinear form satisfying the second identity defines an associative product with invariant pairing and vanishing triple products. The ring is noncommutative precisely when the form is asymmetric in its first two places.
+\end{proposition}
+
+\begin{proof}
+Changing a lift by a functional does not change the product. Pairing the product with the third argument gives the first identity. Invariance gives the second one, since $\beta(x,yz)=w^{(yz)(Tx)}$. Conversely set $xy=\tau(x,y,\cdot)$ on the quotient and take the value in $V^*\subset X$. Every triple product vanishes. The two pairing identities prove invariance, and the last assertion follows by evaluation.
+\end{proof}
+
+This twisted cyclic symmetry occurs also in the theory of multilinear forms on graded algebras \cite{dv}. Here it results directly from moving one factor through a Fourier pairing. Three rotations show that $\tau$ is invariant under the simultaneous action of $T$ in all three places. Fix coordinates on the plane. Since alternating bilinear forms on the plane have dimension one, there is a nonzero functional $h$ with
+\[
+       \tau(x,y,z)-\tau(y,x,z)=\det(x,y)h(z),\qquad
+       hT=(\det T)^{-1}h .
+\]
+The latter equality follows by applying $T$ in all three slots. In particular there is a distinguished line $\ker h$. Also $T\ne I$, since ordinary cyclic symmetry in dimension two implies symmetry in the first two slots, as one sees by checking basis vectors.
+
+Let us first produce examples, before undertaking the classification. Over an odd prime field take a basis $a,b,c,d$, with $c=b^*$ and $d=a^*$ in the dual plane. Set
+\[
+ a^2=c,\qquad ab=-d,\qquad ba=d,\qquad b^2=0.
+\]
+Products involving a functional are zero here and below. For the pairing take $\beta(x,y)=w^{x^tMy}$ with
+\[
+ M=\begin{pmatrix}
+ 0&0&0&-1\\0&0&1&0\\0&1&0&0\\1&0&0&0
+ \end{pmatrix}.
+\]
+Thus we have an alternating plane on $a,d$ and a symmetric hyperbolic plane on $b,c$. The twist is $Ta=-a$, $Tb=b$. The three nonzero values on basis vectors are
+\[
+               \tau(a,a,b)=1,\quad \tau(a,b,a)=-1,\quad
+               \tau(b,a,a)=1.
+\]
+They satisfy the rule in Proposition~\ref{twisted}. Since $ab-ba=-2d$, this works at every odd prime. Replacing $d$ by $-d$ gives the convention $ab=d$ and $ba=-d$.
+
+In characteristic two these two products would coincide. We replace the reflection of the plane by a shear. Use the basis $a,b,c,d$ with $c=a^*$ and $d=b^*$ this time, and put
+\[
+ Ta=a,\qquad Tb=a+b,\qquad
+ a^2=d,\quad ab=c,\quad ba=c+d,\quad b^2=Dd,\quad D\in\F_2 .
+\]
+The pairing on $\F_2^4$ is exactly the sign matrix in the Introduction. The table of the form, with rows indexed by the first two arguments, is
+\[
+ \begin{array}{c|cc}
+     &a&b\\ \hline
+ aa&0&1\\ ab&1&0\\ ba&1&1\\ bb&0&D
+ \end{array}
+\]
+and satisfies twisted cyclic symmetry for both choices of $D$. In particular $ab-ba=d$ is nonzero. We will identify the two groups explicitly in the next section.
+
+\begin{theorem}\label{bound}
+A nonabelian law making some Fourier matrix of order $n$ a normalized cocycle exists precisely when $p^4\mid n$ for some prime $p$. The same condition characterizes the orders of nonabelian groups carrying a normalized cocyclic Hadamard matrix with a graph eigenarray for some perfect pairing.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{ring} and the primary decomposition of Section 5 reduce necessity to the estimate after Lemma~\ref{ann}. Conversely take the example just given and form the direct product with the zero multiplication on $\Z_{n/p^4}$ equipped with its usual pairing. Theorem~\ref{ring} gives the cocycle and the graph eigenarray. The converse for graph eigenarrays follows from Theorem~\ref{normal}. This finishes the proof of Theorem B.
+\end{proof}
+
+To go from these examples to a classification we must also recover the additive group. The following two small matrices describe the extra data. For $x,y\in V$ define
+\[
+ P(x,y)=(p\widetilde x)(y),\qquad
+       \beta(\widetilde x,\widetilde y)=\exp(2\pi i H_{xy}/p^2)
+\]
+where for $H$ we use chosen lifts of the two basis vectors. The map $P$ is bilinear and independent of lifts, since $pV^*=0$.
+
+\begin{lemma}\label{lifts}
+The additive extension and the pairing on the lifts are specified by
+\[
+          P(x,y)=P(y,Tx),\qquad H_{xy}=P(x,y)\ (p).
+\]
+For a change of lifts $\widetilde x\mapsto\widetilde x+Lx$, put $d(x,y)=(Lx)(y)$. Then $H_{xy}$ increases by $p(d(x,y)+d(y,Tx))$ modulo $p^2$. Every choice satisfying the two conditions above is allowed.
+\end{lemma}
+
+\begin{proof}
+Compute $\beta(\widetilde x,\widetilde y)^p$ by moving the $p$ to either variable. The two answers are $w^{P(x,y)}$ and $w^{P(y,Tx)}$. The change of lifts follows by expanding the pairing, since $\beta$ is trivial on pairs of functionals.
+
+Conversely start with a copy of $V^*$, adjoin two commuting additive generators lifting a basis of $V$ and prescribe $p\widetilde x=P(x,\cdot)$ on this basis. Reduction of each coefficient modulo $p$ gives unique representatives, since a combination of the two new relations with zero coefficients on the lifts is trivial. The two displayed conditions ensure that the pairing on generators respects these relations in both slots. It is perfect, since pairing with all functionals first forces an element in the kernel into $V^*$, and pairing with the lifts then makes it zero.
+\end{proof}
+
+We will also need to identify the groups. For $R^3=0$ we have, with $[g,h]=ghg^{-1}h^{-1}$,
+\[
+ [1+x,1+y]=1+(xy-yx),\qquad (1+x)^2=1+2x+x^2 .
+\]
+Indeed the difference of the two products $(1+x)(1+y)$ and $(1+y)(1+x)$ lies in the annihilator, so multiplying it by either inverse leaves it unchanged.
+
+\section{The eight paired rings of order sixteen}
+
+The classification of nilpotent associative algebras of dimension $4$ over fields was studied by de Graaf \cite{dg} and Pellegrini \cite{pel}. We keep the perfect invariant pairing as part of the data and also allow additive groups of exponent $4$. An isomorphism of paired rings preserves addition, multiplication and the pairing. Thus a change of basis on the plane induces the inverse dual change on the space of functionals.
+
+\begin{theorem}\label{two}
+Every noncommutative nilpotent paired ring of order $16$ is isomorphic to exactly one of the following eight models. Choose $D,E,q\in\{0,1\}$ and take generators $a,b,c,d$ with
+\[
+  2a=2c=2d=0,\qquad 2b=qd .
+\]
+The only products to specify are
+\[
+            a^2=d,\qquad ab=c,\qquad ba=c+d,\qquad b^2=Dd ,
+\]
+with $c,d$ annihilating the ring. In these generators the matrix of the additive exponents $[x,y]_\beta$ is
+\[
+         \frac12\begin{pmatrix}
+              E&0&1&0\\0&q/2&1&1\\1&0&0&0\\0&1&0&0
+         \end{pmatrix}.
+\]
+There are four isomorphism types of rings when the pairing is forgotten.
+\end{theorem}
+
+\begin{proof}
+The line $\ker h$ of Section 8 is invariant under $T$. Since $T\ne I$, over $\F_2$ we can choose $a$ on this line and $b$ outside it so that $Ta=a$, $Tb=a+b$. Write $c=a^*$, $d=b^*$. We check that the table in Section 8 is forced.
+
+Inside $\tau$ we abbreviate the arguments $x,y,z$ to $xyz$. Rotation starting at $aab$ gives
+\[
+          \tau(aab)=\tau(aba)=\tau(baa)=\tau(aaa)+\tau(aab),
+\]
+so $\tau(aaa)=0$. Rotation of $bbb$ gives $\tau(bba)=0$, and rotating $abb$ gives $\tau(abb)=0$. Finally $\tau(bab)=\tau(aba)+\tau(abb)=\tau(aba)$. Noncommutativity forces this value to be $1$. Only $\tau(bbb)=D$ remains free. The products follow by evaluation on $a,b$.
+
+The identity for $P$ in Lemma~\ref{lifts} gives $P(a,b)=P(b,a)=P(a,a)+P(a,b)$ and $P(b,b)=P(b,a)+P(b,b)$. Only $P(b,b)=q$ can survive. Thus $2b=qd$ and $2a=0$. The upper left block of the exponent matrix initially has the form
+\[
+              \frac12\begin{pmatrix}E&F\\G&H+q/2\end{pmatrix}
+\]
+with four binary parameters. Changing the lifts to $a+uc+vd$ and $b+wc+zd$ adds
+\[
+                  (0,\ v+w,\ w+u+v,\ w)
+\]
+to $(E,F,G,H)$. Thus we can set $F=G=H=0$. The converse construction is valid by Lemma~\ref{lifts} and the table of Section 8.
+
+The exponent of the additive group determines $q$. On the three nonzero classes of $R/R^2$ the squares in the ring are $d,Dd,Dd$, so their number of nonzero values, counted with multiplicity, determines $D$. These two invariants already separate the four underlying rings. Finally $a$ modulo $R^2$ is the unique nonzero fixed vector of $T$, and $\beta(a,a)=(-1)^E$ is independent of its lift. Thus $E$ too is intrinsic.
+\end{proof}
+
+We can now read the groups off the same table.
+
+\begin{corollary}\label{groups2}
+In Theorem~\ref{two} the adjoint group is $D_8\times\Z_2$ for $D=q$ and $Q_8\times\Z_2$ for $D\ne q$. In particular the single sign matrix in the Introduction is a cocycle for both nonabelian groups.
+\end{corollary}
+
+\begin{proof}
+Write $A=1+a$, $B=1+b$ and $Z=1+d$. We have
+\[
+             A^2=Z,\qquad B^2=Z^{D+q},\qquad [A,B]=Z.
+\]
+Here $Z$ is a central involution. Hence $BAB^{-1}=A^{-1}$. The subgroup generated by $A,B$ has the eight distinct elements $A^iB^j$ with $0\le i<4$ and $0\le j<2$, as is seen by projection to the plane. These relations give the dihedral and quaternion groups respectively. The intersection with $1+R^2$ is exactly $\{1,Z\}$, so $1+c$ gives the independent central factor. For the sign matrix take $E=q=0$ and vary $D$.
+\end{proof}
+
+What happens to the Fourier transform? Directly from the exponent matrix we get
+\[
+ \nu a=a,\qquad \nu b=a+b+E(c+d),\qquad
+ \nu c=c+d,\qquad \nu d=d .
+\]
+In particular $\nu^2 b=b+Ed$. We have $\ker(1+\nu)=\langle a,d\rangle$ for all eight models. Indeed projection to the plane first eliminates the $b$ coordinate, and the formula for $\nu c$ then eliminates $c$. On this kernel the sign of the eigenvalue at $ia+jd$ is $(-1)^{Ei}$. Thus $E$ governs both the appearance of negative eigenvalues and the change in the order of the Fourier transform from $4$ to $8$.
+
+\section{The classification at odd primes}
+
+In odd characteristic the distinguished line still exists, but the action on it can involve arbitrary scalars. We choose $b$ on this line and $a$ off it, as in the odd example of Section 8. We keep $c=b^*$ and $d=a^*$. Scalars are in $\F_p$, and in fractions with denominator $p^2$ a residue is represented by its integer in $\{0,\ldots,p-1\}$.
+
+\begin{theorem}\label{odd}
+Every noncommutative nilpotent paired ring of order $p^4$ for $p$ odd has the following form. Choose $s\in\F_p^\times$, $s\ne1$, and parameters $u,D,q,r,v$ subject to
+\[
+ \begin{array}{c|c}
+ \text{parameter}&\text{condition for a nonzero value}\\ \hline
+ u&s^3=1\\
+ D,q,r&s=-1\\
+ v&s^2=-1
+ \end{array}
+\]
+The additive relations are $pa=pc=pd=0$ and $pb=qc$. The products are
+\[
+ a^2=c+\frac{u}{1-s}d,\qquad ab=s^{-1}d,\qquad
+ ba=s^{-2}d,\qquad b^2=Dc
+\]
+with all products involving $c,d$ zero. The exponent matrix on $a,b,c,d$ is
+\[
+             \frac1p\begin{pmatrix}
+              r&0&u&s\\0&v+q/p&s^{-2}&0\\
+              0&1&0&0\\1&0&0&0
+             \end{pmatrix}.
+\]
+Two models are isomorphic as paired rings if and only if they have the same $s$ and for some $t\in\F_p^\times$ their parameters are related by
+\[
+      (u,D,q,r,v)\longmapsto
+      (t^3u,t^{-6}D,t^{-4}q,t^2r,t^{-4}v).
+\]
+In particular the equivalence involves just one scalar.
+\end{theorem}
+
+We divide the proof into three steps. They correspond to the product on the plane, the pairing on its lifts, and the remaining changes of coordinates.
+
+\begin{lemma}\label{plane}
+One can choose the basis of $V$ so that $Ta=sa+ub$, $Tb=s^{-2}b$ with $s,u$ as above. In this basis the products have the form in Theorem~\ref{odd}.
+\end{lemma}
+
+\begin{proof}
+Take $b$ spanning $\ker h$ and write $Ta=sa+ub$, $Tb=lb$. The identity $hT=(\det T)^{-1}h$ gives $s=(sl)^{-1}$, so $l=s^{-2}$. Replacing $a$ by $a+kb$ eliminates $u$ whenever $s^3\ne1$.
+
+Write the eight values of the form as follows,
+\[
+ \begin{array}{c|cccccccc}
+      &aaa&aab&aba&baa&abb&bab&bba&bbb\\ \hline
+ \tau & A&C&L&M&F&G&H&J
+ \end{array}
+\]
+The condition on $h$ says $F=G$ and $L\ne M$. Twisted cyclicity gives the equations
+\[
+ \begin{aligned}
+ (1-s)A&=uC,& C&=sL+uF,& L&=sM+uG,& M&=s^{-2}C,\\
+ F&=sH+uJ,& G&=s^{-2}F,& H&=s^{-2}G,& J&=s^{-2}J.
+ \end{aligned}
+\]
+If $s=1$, then $u\ne0$ since $T\ne I$. Hence $C=M=0$ and $L=uG=-uF$. As $F=G$ and $p$ is odd, this contradicts $L\ne M$. Thus $s\ne1$.
+
+For $s^2\ne1$ the second line and $F=G$ give $F=G=H=J=0$. For $s=-1$ we have $u=0$ and $F=-H=-G$, so again $F=G=H=0$ but $J$ is free. The first line now gives $L=s^{-1}C$ and $M=s^{-2}C$, so $C\ne0$. Rescaling $b$ makes $C=1$, with $u$ understood in the new basis. Reading off the products gives the assertion with $D=J$. Conversely these values solve all eight equations and span the dual plane by their products.
+\end{proof}
+
+The next step allows for the possibility that $b$ has order $p^2$. One must keep this possibility even though the entire multiplication table was obtained by working over the field.
+
+\begin{lemma}\label{liftodd}
+In the basis of Lemma~\ref{plane} one can choose lifts with exactly the additive relations and the exponent matrix in Theorem~\ref{odd}. The parameters $q,r,v$ in that matrix are uniquely determined for this basis.
+\end{lemma}
+
+\begin{proof}
+For the additive relations Lemma~\ref{lifts} gives
+\[
+ \begin{aligned}
+ P_{bb}&=s^{-2}P_{bb},& P_{ba}&=s^{-2}P_{ab},\\
+ P_{ab}&=sP_{ba}+uP_{bb},& P_{aa}&=sP_{aa}+uP_{ab}.
+ \end{aligned}
+\]
+Only $P_{bb}=q$ can be nonzero, and then $s=-1$ and $u=0$. Indeed $uP_{bb}=0$ in all cases and $1-s^{-1}\ne0$ eliminates the mixed terms.
+
+It remains to change the lifts. After subtracting $q/p^2$ from the $bb$ entry, the four exponents on the lifts are multiples of $1/p$. In units of $1/p$, Lemma~\ref{lifts} gives the following increments, where the entries $d_{ij}$ are arbitrary,
+\[
+ \begin{array}{c|l}
+ bb&(1+s^{-2})d_{bb}\\
+ ab&d_{ab}+s d_{ba}+u d_{bb}\\
+ ba&d_{ba}+s^{-2}d_{ab}\\
+ aa&(1+s)d_{aa}+u d_{ab}.
+ \end{array}
+\]
+Read this table from the top. We can eliminate the $bb$ entry unless $s^2=-1$, when it gives $v$. The middle two equations have determinant $1-s^{-1}$, so both off-diagonal entries can be eliminated. Finally the $aa$ entry can be eliminated unless $s=-1$, when $u=0$ and this entry gives $r$. The surviving entries are unchanged by any lift change. Conversely every indicated choice gives a perfect pairing by Lemma~\ref{lifts}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{odd}]
+The two lemmas give the models, and Proposition~\ref{twisted} proves invariance. To decide equivalence, observe that an isomorphism carries the distinguished line to the distinguished line and intertwines the twists. In particular $s$, the action on the quotient by this line, is intrinsic. Any change between normalized bases has the form
+\[
+                a'=ta+\ell b,\qquad b'=k b,\qquad tk\ne0 .
+\]
+When $s^3\ne1$ we must have $\ell=0$ because both bases diagonalize $T$. Otherwise $\ell$ is free. In either case $\tau(a',a',b')=t^2 k$, since for a free $\ell$ all values with two or more occurrences of $b$ vanish. Hence $k=t^{-2}$. Computing $Ta'$ and $\tau(b',b',b')$ gives $u'=t^3u$ and $D'=t^{-6}D$.
+
+In the cases where $q,r,v$ can occur we have $\ell=0$. Thus the $aa$ entry scales by $t^2$ and the $bb$ entry by $k^2=t^{-4}$. For $q\ne0$ one has to check the integer representative of $q'$. Take an integer lift $k_0$ of $k$ and start with $b'=k_0 b$. Since $k_0^2 q=q'\ (p)$, we may solve
+\[
+                 k_0^2 q+2pj=q'\ (p^2)
+\]
+for $j$ modulo $p$. Adding $jc'$ to $b'$ gives exactly this correction to the numerator, because $s=-1$ and $c'$ is dual to $b'$. This also proves sufficiency. Indeed each indicated basis change, followed by normalization of the lifts, produces the specified new parameters. The map between the presentations is a paired ring isomorphism.
+\end{proof}
+
+\begin{corollary}\label{groupodd}
+At an odd prime the two groups are $H_p\times\Z_p$ for $q=0$ and $\F_p^2\rtimes\Z_{p^2}$ for $q\ne0$. Here $H_p$ is the Heisenberg group of order $p^3$, and a generator of $\Z_{p^2}$ acts by a nontrivial transvection.
+\end{corollary}
+
+\begin{proof}
+Since $R^3=0$, the binomial theorem gives $(1+x)^p=1+px$ for odd $p$, as $pR^2=0$. Write $A=1+a$ and $B=1+b$. Their commutator is $1+(s^{-1}-s^{-2})d$, a generator of $1+\F_p d$. When $q=0$ the two generators have order $p$ and their commutator is central of order $p$. Projecting to $V$ shows that they generate a group of order $p^3$, with the usual Heisenberg presentation. The element $1+c$ gives an independent central factor.
+
+When $q\ne0$, $B^p=1+qc$ and $B$ has order $p^2$. Conjugation by $B$ preserves the elementary abelian group generated by $A,1+d$ and acts on it by a transvection. Its intersection with $\langle B\rangle$ is trivial, first by projection to $V$ and then by independence of $c,d$. The two factors therefore give the stated semidirect product. All nontrivial transvections of a plane are conjugate, and the two groups have different exponents.
+\end{proof}
+
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\section{Counting the laws and the eigenarrays}
+
+There are three counts of interest. We can count paired rings up to isomorphism, count group laws on a fixed Fourier matrix, or fix the cocycle as well and count the graph eigenarrays. The first count uses the parameters of the classification. The last two involve the isometries of the pairing.
+
+\begin{theorem}\label{number}
+For an odd prime $p$, the number of noncommutative nilpotent paired rings of order $p^4$ up to isomorphism is
+\[
+                2p^2+3p+10(\epsilon_3+\epsilon_4),
+                \qquad \epsilon_j={\rm 1}_{j\mid p-1}.
+\]
+Together with Theorem~\ref{two} and the two group computations this proves Theorem C.
+\end{theorem}
+
+\begin{proof}
+There are $p-2$ choices for $s$, each contributing one class with all five parameters zero. At each of the two primitive cube roots, when present, the nonzero values of $u$ contribute three further classes, since the nonzero cubes have index three. Similarly the two roots of $s^2=-1$ contribute four further classes each by the fourth power action on $v$.
+
+At $s=-1$ write $z=t^2$. The group of squares has order $m=(p-1)/2$ and acts on $(D,q,r)$ with weights $-3,-2,1$. We count orbits outside the origin by averaging fixed points. The identity fixes $p^3-1$ points. A nonidentity square fixes a nonzero coordinate only if it has order two or three, and in either case it fixes just one coordinate line. There are $\epsilon_4$ elements of order two and $2\epsilon_3$ elements of order three. The required total is therefore
+\[
+ p-2+6\epsilon_3+8\epsilon_4+
+       \frac{p^3-1+(p-1)(\epsilon_4+2\epsilon_3)}{m}.
+\]
+Simplifying gives the formula, including $p=3$ where $m=1$.
+\end{proof}
+
+Here is a comparison with a direct calculation. For each invertible $T$ on the plane we solve the eight linear equations of twisted cyclicity in the original coordinates and retain noncommutative products spanning the dual. Each such tensor determines $T$ uniquely by evaluation on these products. We then take orbits of changes of basis and finally include the lifts of Lemma~\ref{lifts}.
+\[
+\begin{array}{rrrrr}
+\toprule
+p & \#R & \text{Tensors} & \text{Tensor orbits} & \text{Paired rings}\\
+\midrule
+2&16&6&2&8\\
+3&81&72&3&27\\
+5&625&840&5&75\\
+7&2401&3696&17&129\\
+13&28561&50232&23&397\\
+\bottomrule
+\end{array}
+\]
+The tensor counts concern only the plane and its dual. For example, the six binary tensors give $192$ data after the choices of additive extension and pairing on lifts. Under the six changes of basis and sixteen changes of lifts they fall into eight orbits of size $24$.
+
+Let us now keep the Fourier matrix fixed. Write $O=O(X,\beta)$ and $J=Aut(R,\beta)$ for the subgroup preserving the product. Recall $K_\beta=\ker(1+\nu)$.
+
+\begin{proposition}\label{orbits}
+A paired ring on $(X,\beta)$ gives $\#O/\#J$ distinct group laws on $X$ in its isomorphism class. On a given group $Y\simeq1+R$ it gives $\#Aut(Y)/\#J$ distinct cocycle matrices by transport. For each such matrix the number of graph eigenarrays up to phase is $\#O\cdot\#K_\beta$.
+\end{proposition}
+
+\begin{proof}
+The stabilizer of the group law in $O$ is $J$ by uniqueness in Theorem~\ref{ring}. For the second assertion transport the matrix by all isomorphisms from $Y$ to $1+R$. Two transports coincide exactly when the transition automorphism preserves the pairing. In displacement coordinates such a permutation is additive by the proof of Proposition~\ref{count}, so it is in $J$. This gives the second orbit size. The last assertion is Proposition~\ref{count}.
+\end{proof}
+
+How many nonabelian laws does the matrix in the Introduction admit? We compute this number for all four pairings of Section 9.
+
+\begin{proposition}\label{binarycount}
+For either value of $D$ the orders of the isometry group and of the paired ring automorphism group are as follows. The last two columns count graph eigenarrays of each sign up to phase.
+\[
+ \begin{array}{ccrrrrr}
+ \toprule
+ q&E&\#O&\#J&\text{Laws per class}&+1&-1\\
+ \midrule
+ 0&0&16&4&4&64&0\\
+ 0&1&4&4&1&8&8\\
+ 1&0&8&4&2&32&0\\
+ 1&1&4&4&1&8&8\\
+ \bottomrule
+ \end{array}
+\]
+In particular the matrix in the Introduction admits exactly eight nonabelian laws, four of each group type.
+\end{proposition}
+
+\begin{proof}
+Every isometry preserves $K_\beta=\langle a,d\rangle$. Suppose first $E=0$. On this subgroup the pairing is trivial, and $\beta(x,x)$ descends to the quotient. In coordinates $sb+tc$ its value is $i^{qs+2st}$. For $q=1$ this distinguishes all three nonzero classes. For $q=0$ it allows the interchange of $b,c$, which lifts to the isometry
+\[
+                    (a,b,c,d)\mapsto(d,c+d,b,a).
+\]
+The pairing of the quotient with $K_\beta$ determines the action on $K_\beta$. An isometry inducing the identity on the quotient therefore fixes $a,d$. Adding elements of $K_\beta$ to $b,c$ and comparing the mixed entries gives exactly
+\[
+               b'=b+ma+nd,\qquad c'=c+la+md
+\]
+with $m,n,l$ arbitrary bits. Indeed the two coefficients of $a$ in $b'-b$ and of $d$ in $c'-c$ must agree, and the diagonal values are automatic. This gives eight isometries in the kernel. A ring isometry fixes $d$ since it generates the additive span of the ring commutators. Thus the interchange is excluded. The condition $c'=a'b'$ says $l=0$ and the other products are then preserved.
+
+If $E=1$, $d$ is the unique nonzero element of $K_\beta$ pairing trivially with itself. We must have $d'=d$, $a'=a+rd$. Pairing with $d$ and using invertibility gives
+\[
+                 c'=c+ma+nd,\qquad b'=b+sc+la+hd .
+\]
+The diagonal at $c'$ gives $m=0$. Comparing the entries at $(c',b'),(a',b'),(b',b')$ in turn gives $l=n$, $l+s+r=0$ and $l+s=0$. We obtain precisely
+\[
+        a'=a,\qquad b'=b+n(a+c)+hd,\qquad c'=c+nd,\qquad d'=d .
+\]
+All four substitutions preserve the relations, pairing and multiplication. Proposition~\ref{orbits} and the signs of Section 9 give the table. The additive exponent determines $q$ and the order of $\nu$ determines $E$. The matrix in the Introduction has $q=E=0$ for both $D=0$ and $D=1$. The first row thus gives $4+4=8$ laws, one class for each group in Corollary~\ref{groups2}.
+\end{proof}
+
+At odd primes a useful simplification is that the isometries commute with $\nu$. For a scalar $x\in\F_p$ put
+\[
+ A(x)=\begin{cases}p(p^2-1)&x=0,\\2p&x\ne0,\end{cases}
+ \qquad C(x)=\begin{cases}p^2&x=0,\\p&x\ne0.\end{cases}
+\]
+Let $m_0$ denote the number of $t\in\F_p^\times$ fixing all five parameters in Theorem~\ref{odd}. This is the order of a subgroup of the multiplicative group of the field.
+
+\begin{theorem}\label{oddcount}
+For the odd prime models the data determining the counts in Proposition~\ref{orbits} are
+\[
+ \begin{array}{lccc}
+ \toprule
+ \text{Condition}&\#O&\#K_\beta&\#J\\
+ \midrule
+ s=-1,\ q=0 & 2(p-1)A(r)&C(r)&p m_0\\
+ s=-1,\ q\ne0 & 2A(r)&C(r)&p m_0\\
+ s^2=-1 &(p-1)A(v)&C(v)&p m_0\\
+ s^3=1,\ u=0 & (p^2-1)(p^2-p)&1&p m_0\\
+ s^3=1,\ u\ne0 &p(p-1)&1&p m_0\\
+ \text{Other cases}&(p-1)^2&1&m_0\\
+ \bottomrule
+ \end{array}
+\]
+All the graph eigenarrays have positive sign.
+\end{theorem}
+
+\begin{proof}
+For $s^3=1$ we have $s\ne1$, and the planes on $a,b$ and $c,d$ are the generalized eigenspaces of $\nu$ for $s$ and $s^{-1}$ respectively. Indeed on the first plane $\nu$ is $T$ and on its dual it is the inverse transpose. The two planes pair perfectly and are individually isotropic. The action on the first determines that on the second, and the only condition is to commute with $T$. When $u=0$ this gives $GL_2(\F_p)$. Otherwise a commuting matrix is a scalar plus a multiple of the nilpotent part of $T$, with the scalar nonzero. Neither eigenvalue is $-1$.
+
+For $s^3\ne1$ the decomposition into the subgroups on $a,d$ and $b,c$ is orthogonal in both directions. The spectra of $\nu$ on them are contained in $\{s,s^{-1}\}$ and $\{s^2,s^{-2}\}$, respectively, and these sets are disjoint. In the case $q\ne0$ the second subgroup is cyclic of order $p^2$ with $\nu=I$, while $\nu-I$ is invertible on the first. Thus in all cases isometries preserve the two factors.
+
+On a plane with two distinct eigenvalues, an isometry scales the two directions inversely, giving $p-1$ choices. The symmetric hyperbolic plane has $2(p-1)$ choices, since its two isotropic lines may also be exchanged. On the cyclic group a multiplier must square to $1$ modulo $p^2$, giving just the two signs.
+
+There remains a plane with an alternating form plus a diagonal entry $x$ in the first position. In odd characteristic the alternating and symmetric parts are separately preserved. Preserving the former gives $SL_2(\F_p)$, of size $p(p^2-1)$. For $x\ne0$ the first row must also be $(\pm1,0)$, leaving $2p$ choices. The kernel of $1+\nu$ is the kernel of the symmetrized pairing, of size $C(x)$ on this plane and trivial on the other factors. This proves the first two columns of counts.
+
+Finally there are $m_0$ choices of the scalar in the basis change of Theorem~\ref{odd}, with an extra $p$ choices of $\ell$ precisely for $s^3=1$. For each admissible basis the number of lifts preserving the pairing is the size of the kernel of the increments in Lemma~\ref{liftodd}. This is $p$ for $s=-1$ or $s^2=-1$, and $1$ otherwise. These exceptional cases are disjoint. The sign assertion follows from odd order.
+\end{proof}
+
+For instance take the odd example of Section 8, so $s=-1$ and all five parameters vanish. The two planes give $O\simeq SL_2(\F_p)\times O_2^+(\F_p)$ and $\#J=p(p-1)$. This one paired class gives
+\[
+         2(p^2-1)\ \text{laws},\qquad 2p^3(p^2-1)(p-1)\ \text{graph eigenarrays}
+\]
+where the second count is for a fixed transported matrix, up to phase. Already at $p=3$ this gives $16$ laws in the class and $864$ eigenarrays.
+
+How many laws are there altogether on our two sign matrices? For abelian laws all products lie in the subspace on which the two evaluations of the pairing agree.
+
+\begin{proposition}\label{fixedspace}
+Let $X$ be a vector space over $\F_p$ with a perfect pairing $\beta(x,y)=w^{B(x,y)}$, and put $L=\ker(I-\nu)$. If $B$ vanishes on $L\times L$ and $\dim L=k$, exactly
+\[
+                          p^{\binom{k+2}{3}}
+\]
+abelian laws on $X$ make $\bar\beta$ a normalized cocycle. They correspond to the symmetric trilinear forms on $X/L^\perp$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{ring} we need to count commutative nilpotent products with $B$ invariant. Commutativity gives
+\[
+ B(xy,z)=B(x,yz)=B(x,zy)=B(xz,y)=B(zx,y)=B(z,xy).
+\]
+Thus $R^2\subset L$. The two orthogonals of $L$ agree by definition, and $L^\perp$ annihilates $R$ by invariance. The hypothesis gives $L\subset L^\perp$, hence $R^3=0$.
+
+Now $L$ pairs perfectly with $X/L^\perp$. The rule $T(x,y,z)=B(xy,z)$ defines a symmetric trilinear form on this quotient. Conversely every such form determines a unique product in $L$, with $L^\perp$ annihilating the ring. Symmetry gives commutativity and invariance, and all triple products vanish. The freely chosen entries are $T_{ijr}$ with $1\le i\le j\le r\le k$.
+\end{proof}
+
+For the permuted matrix we can apply this observation immediately. For the Walsh matrix the fixed space is all of $X$, so we must examine the possible positions of $R^2$ inside $X$.
+
+\begin{theorem}\label{alllaws}
+For the Walsh matrix and the column permutation from the Introduction, the numbers of group laws making the matrix a normalized cocycle are
+\[
+ \renewcommand{\arraystretch}{1.15}
+ \setlength{\arraycolsep}{7pt}
+ \begin{array}{lrr}
+ \toprule
+ \text{Group}& F_2^{\otimes4} & ((-1)^{x^tMy})_{x,y}\\
+ \midrule
+ \Z_2^4 & 1&1\\
+ \Z_4\times\Z_2^2 &49&9\\
+ \Z_4^2 &18&6\\
+ \Z_8\times\Z_2 &36&0\\
+ D_8\times\Z_2 &0&4\\
+ Q_8\times\Z_2 &0&4\\
+ \midrule
+ \text{Total}&104&24\\
+ \bottomrule
+ \end{array}
+ \qquad
+ M=\begin{pmatrix}
+ 0&0&1&0\\0&0&1&1\\1&0&0&0\\0&1&0&0
+ \end{pmatrix}
+\]
+when counted on the fixed set $\F_2^4$ and sorted by group isomorphism type. All other group types give zero.
+\end{theorem}
+
+\begin{proof}
+For $M$, $L=\langle a,d\rangle$ and $B$ vanishes on $L\times L$. Proposition~\ref{fixedspace} gives $16$ abelian laws. To distinguish them, observe that $(1+x)^2=1+x^2$. For the symmetric trilinear form on the quotient plane, write its four entries in a basis as $A,B',C,D$, in the order $111,112,122,222$. The map $x\mapsto x^2$ from the plane to its dual has matrix
+\[
+                           \begin{pmatrix}A&C\\ B'&D\end{pmatrix}.
+\]
+This gives all $16$ binary matrices of size $2$. There are $3\cdot2=6$ invertible ones. Each rank one matrix is uniquely the product of a nonzero column and a nonzero row, giving $3\cdot3=9$ possibilities. The zero matrix accounts for the remaining law. Since fourth powers in the group are trivial, each cyclic factor of order $4$ contributes exactly one to the rank and factors of order $2$ contribute zero. Proposition~\ref{binarycount} supplies the nonabelian rows.
+
+For the Walsh matrix $B$ is the dot product. All laws are abelian by Theorem~\ref{lower}. Put $W=R^2$ and $N=W^\perp=Ann(R)$. Again the product is determined by the symmetric form $T(x,y,z)=B(xy,z)$ on $X/N$. Its contractions $T(x,y,\cdot)$ must span $W$.
+
+\smallskip
+\noindent\emph{Case 1.} If $R^3=0$, then $W$ is totally isotropic. Conversely any such $W$ and any form with the spanning property work, since $W\subset N$. The zero space gives the additive law. There are $7$ isotropic lines, one for each nonzero vector of $\omega^\perp$ with $\omega=(1,1,1,1)^t$, and each gives one product. There are $3$ totally isotropic planes. Indeed each equals its orthogonal and contains $\omega$, so these correspond to the lines of $\omega^\perp/\langle\omega\rangle$.
+
+For each plane we discard from the $16$ forms the zero form and the $3$ pure cubes $f(x)f(y)f(z)$ with $f\ne0$. Indeed a form with contractions in a line factors in each variable through the same one-dimensional quotient, by symmetry. Each discarded cube has square map of rank $1$. Thus each plane contributes $6$ products of rank $1$ and $6$ of rank $2$, while the $7$ lines all give rank $1$.
+
+\smallskip
+\noindent\emph{Case 2.} If $\dim W=2$ and $R^3\ne0$, then $R^3$ is a line and $R^4=0$. Hence $R^3=W\cap N=\langle e\rangle$, since $W\subset N$ would give $R^3=0$. Write $W=\langle e,f\rangle$. Necessarily $B(f,f)=1$, so $e\ne\omega$. For each of the $6$ choices of $e$, there are $4$ vectors of norm $1$ in $e^\perp$, since $B(x,x)=B(\omega,x)$ is nonzero there as a functional. Identifying $f$ with $f+e$ gives $12$ planes in all.
+
+Choose a basis $a,b$ of $X/N$ dual to $f,e$. The image of $f$ is $a$ and that of $e$ is zero. Since $fR\subset\langle e\rangle$, we have $T(a,a,\cdot)=0$. Since $fR\ne0$, we must have $T(a,b,b)=1$. The last entry $T(b,b,b)=c$ is free. Indeed the table is
+\[
+                 a^2=0,\qquad ab=ba=e,\qquad b^2=f+ce.
+\]
+For both associations the only nonzero triple product of basis lifts is $b^3=e$. Thus both choices work and the square map has rank $1$. This gives $12\cdot2=24$ further laws.
+
+\smallskip
+\noindent\emph{Case 3.} If $\dim W=3$, a lift $t$ of the generator of $R/W$ gives a basis $t,t^2,t^3,t^4$ by Lemma~\ref{nil} and its proof, with $t^5=0$. Invariance and perfection say that the Gram matrix in this basis is
+\[
+ \begin{pmatrix}
+ A&B'&C&1\\ B'&C&1&0\\ C&1&0&0\\1&0&0&0
+ \end{pmatrix}.
+\]
+It must be nonalternating, so $(A,C)\ne(0,0)$. All $6$ choices occur. Indeed a perfect nonalternating binary form has an orthonormal basis. Split off lines of norm $1$ until the remaining space is alternating. A line with unit vector $u$ together with a symplectic plane on $x,y$ has orthonormal basis $u+x,u+y,u+x+y$, so the remaining planes can be absorbed one at a time.
+
+Each Gram matrix is realized by $48$ ordered bases. To see this, the unit vectors for the dot product are the $4$ coordinate vectors and their complements. A mixed orthogonal pair spans $\omega$ in its plane, leaving only isotropic vectors in the orthogonal complement. Thus an orthonormal basis must use one of the two sets in its entirety, giving $2\cdot4!$ choices. Each product is counted $8$ times, once for each generator outside $W$. This gives $6\cdot48/8=36$ laws. The element $1+t$ has order $8$, so the group is $\Z_8\times\Z_2$.
+
+These cases exhaust the possibilities by strict decrease of the nonzero powers. The Walsh total is therefore $1+7+3\cdot12+24+36=104$, with $7+3\cdot6+24=49$ groups of type $\Z_4\times\Z_2^2$ and $3\cdot6=18$ of type $\Z_4^2$.
+\end{proof}
+
+There is also a direct check which starts with an unknown group table. Write $D(x,y)=x*y-x-y$. For either binary matrix, the cocycle identity is the linear system
+\[
+                   B(D(x,y),z)=B(x,D(y,z)).
+\]
+With $D(0,x)=D(x,0)=0$ its solution space has dimension $24$ for the Walsh matrix and $12$ for the permuted matrix. The program \texttt{linear.py} checks the cycle structure of translations and tests associativity, recovering both totals independently. The other programs check the examples of orders $4$ and $64$, all triples in the models of orders $16$ and $81$, the orbit counts above and the scalar obstruction in Section 12.
+
+
+\section{Correction of the multiplication}
+
+Suppose the cocycle $S$ has small residual. By Corollary~\ref{minima} it is close to a conjugate Fourier matrix up to phases and relabeling. Can one choose coordinates so that the group law comes exactly from a nilpotent ring? The difficulty in repeating the proof of Theorem~\ref{normal} is that the error may be concentrated in the row and column of $e$. We will eliminate the phases by taking differences at random positions.
+
+We use two elementary facts about finite groups, with uniform independent variables in every probability. The first is a version of the homomorphism test of Blum, Luby and Rubinfeld \cite{blr} and Ben-Or, Coppersmith, Luby and Rubinfeld \cite{bclr}.
+
+\begin{lemma}\label{correct}
+For a map $f:G\to H$ of finite groups put $r=\Pr(f(xy)\ne f(x)f(y))$. If $r<1/6$ there is a homomorphism agreeing with $f$ except on a fraction at most $2r$ of $G$.
+\end{lemma}
+
+\begin{proof}
+Put $D_x(y)=f(xy)f(y)^{-1}$. For fixed $x$, the identities
+\[
+ f(xyz)=f(xy)f(z),\qquad f(yz)=f(y)f(z)
+\]
+hold together with probability at least $1-2r$, since $xy$ and $y$ are each uniform. Then $D_x(yz)=D_x(y)$. The arguments $yz,y$ are independent, so the largest atom of $D_x$ has mass at least $1-2r$. Denote its value by $g(x)$. For fixed $x,u$ the identity
+\[
+ D_{xu}(y)=D_x(uy)D_u(y)
+\]
+can be evaluated with all three terms at their most frequent values, since $6r<1$. This proves multiplicativity of $g$. If $f(x)\ne g(x)$ the test at $x$ fails with probability at least $1-2r$, so the fraction of these $x$ is at most $r/(1-2r)\le2r$.
+\end{proof}
+
+For maps of abelian groups put $\Delta_h f(x)=f(x+h)-f(x)$. We call a map affine if it is a translate of a homomorphism.
+
+\begin{lemma}\label{affine}
+If $f:G\to H$ is a map of finite abelian groups and
+\[
+ r=\Pr_{x,x',h}\big(\Delta_h f(x)\ne\Delta_h f(x')\big),
+\]
+there is an affine map disagreeing with $f$ on a fraction at most $6r$. For $r<1/6$ we can use $2r$. Also, a nonzero map of $j$ variables which is affine in each variable separately is nonzero on a fraction at least $2^{-j}$ of the product.
+\end{lemma}
+
+\begin{proof}
+Fix $x'$ with conditional probability at most $r$. Then $u\mapsto f(x'+u)-f(x')$ fails the homomorphism test with probability at most $r$. For $r<1/6$ Lemma~\ref{correct} gives the bound $2r$ after translating back. Otherwise $6r\ge1$. We use $6r$ below because the errors of individual slices need not be small.
+
+For the second assertion a nonzero affine map has either no zero or a coset of a proper subgroup as its zero set. Now fix the last variable at a value giving a nonzero slice, apply induction to the slice, and then vary the last variable.
+\end{proof}
+
+In what follows, we use coordinates on $Y$ given by a bijection $\sigma:Y\to X$, with no condition on $\sigma(e)$. Denote the transported law by $\circ$, put $D(x,z)=x\circ z-x-z$, and use $S$ also for the cocycle in these coordinates. Suppose that
+\[
+ \E_{x,z}|S(x,z)-\lambda\overline{\beta(x,z)}c(x)\overline{c(z)}|^2
+ \le\varepsilon,\qquad \eta=16\varepsilon.
+\]
+Substitution into the cocycle equation gives
+\[
+ \E_{x,z,u}\left|\beta(D(x,z),u)-\beta(x,D(z,u))a_z(x)b_z(u)\right|^2
+ \le\eta,
+ \qquad
+ a_z(x)=\frac{c(x\circ z)}{c(z)},\quad b_z(u)=\frac{c(z\circ u)}{c(z)}.
+\]
+Indeed each of the four argument pairs in the equation is uniform. The absolute error of a product of phases is at most the sum of the individual errors. Squaring and averaging gives the factor $16$, and cancellation gives the formula.
+
+\begin{lemma}\label{separate}
+There is a map $P:X^2\to X$, affine in each variable separately, such that
+\[
+ \Pr(x\circ z\ne P(x,z))\le \rho,\qquad \rho=4656\eta.
+\]
+The bound does not require the identity of $\circ$ to be $0$.
+\end{lemma}
+
+\begin{proof}
+Fix $z$ and write $f(x)=D(x,z)$, $g(u)=D(z,u)$. Denote the mean squared error in the last pairing identity at $z$ by $\eta_z$. Take the quotient of the expressions at $x+h$ and $x$, and divide by the same quotient at $x'+h$ and $x'$. On the left this gives
+\[
+ \beta(\Delta_h f(x)-\Delta_h f(x'),u).
+\]
+On the right all factors depending on $u$ cancel. The mean squared error is at most $16\eta_z$ by the same four-factor bound. A nontrivial character of $u$ has squared distance $2$ from any constant of modulus $1$. Thus
+\[
+ \Pr_{x,x',h}(\Delta_h f(x)\ne\Delta_h f(x'))\le 8\eta_z.
+\]
+Interchanging the roles of the two outer variables gives the same estimate for $g$.
+
+Lemma~\ref{affine} applied to each slice, followed by averaging and adding back $x+z$, gives two approximations $P_1,P_2$ to $x\circ z$. The first is affine in $x$, the second in $z$, and each has error probability at most $48\eta$. In particular $\Pr(P_1\ne P_2)\le96\eta$.
+
+View $z\mapsto P_1(\cdot,z)$ as a map into the finite abelian group of affine maps $X\to X$, with pointwise addition. For fixed $z,z',h$ the difference
+\[
+ P_1(x,z+h)-P_1(x,z)-P_1(x,z'+h)+P_1(x,z')
+\]
+is affine in $x$. Its probability of being nonzero over all four variables is at most $4\cdot96\eta$, by comparison with $P_2$. If this affine map is nonzero it is nonzero for at least half the $x$. Thus the failure probability in Lemma~\ref{affine} for our map into the group of affine maps is at most $768\eta$. Correcting it costs at most $4608\eta$. Adding $48\eta$ gives the result.
+\end{proof}
+
+The corrected map is much more rigid than an arbitrary approximate multiplication. Write $x*z=P(x,z)$.
+
+\begin{lemma}\label{group}
+If $\rho<1/512$, the operation $*$ is a group law. There is an isomorphism $\phi:(X,\circ)\to(X,*)$ differing from the identity on a fraction at most $30\rho$ of $X$.
+\end{lemma}
+
+\begin{proof}
+The difference $(x*z)*u-x*(z*u)$ is affine in each of the three variables. It vanishes except on a fraction at most $4\rho$, by comparison with the four products in the associative law for $\circ$. The pairs $(x\circ z,u)$ and $(x,z\circ u)$ are uniform. Since $4\rho<1/8$, Lemma~\ref{affine} proves exact associativity.
+
+Every nonbijective affine map has image of size at most $n/2$, and hence disagrees with a permutation in at least half the positions. As the translations for $\circ$ are permutations, at most a fraction $2\rho$ of the left translations for $*$ fail to be permutations, and likewise on the right. Choose $a$ with both translations bijective. Solving $a*b=a$ gives $b*x=x$ for all $x$, by associativity and left cancellation at $a$. A right identity is obtained in the same way, so $*$ has an identity. Every element with both translations bijective is a unit.
+
+Let $G$ be the group of units for $*$. We have shown that $\#G\ge(1-4\rho)n$. Define $f:(X,\circ)\to G$ by fixing $G$ and sending the other elements to its identity. If $x,z,x\circ z$ belong to $G$ and $x\circ z=x*z$, then $f$ passes the homomorphism test at $(x,z)$. Each of these three elements is uniform, so
+\[
+           \Pr\big(f(x\circ z)\ne f(x)*f(z)\big)\le\rho+3\cdot4\rho=13\rho.
+\]
+By Lemma~\ref{correct} there is a homomorphism $\phi$ agreeing with the identity outside a fraction at most $26\rho+4\rho$. Its image has more than $n/2$ elements. The kernel is therefore trivial, so $\#G=n$ and $\phi$ is an isomorphism.
+\end{proof}
+
+We can now recover the ring. The new group law is affine in each variable and its identity need not be $0$. Translating this identity to $0$ will give a nilpotent multiplication by Lemma~\ref{circle}. To recover the invariance of the pairing we will take a difference in each of the two outer variables, so that the phases disappear.
+
+\begin{theorem}\label{stability}
+Let $S$ be a normalized cocyclic Hadamard matrix on $Y$ and $B$ a graph array with labels $\sigma$ and squared residual $\delta\le10^{-11}$ at $\lambda\in\T$. There is a nilpotent ring on $X$ with invariant pairing $\beta$ and an isomorphism $y\mapsto1+Ay$ onto $1+R$. For some $b\in K_\beta$ and $z\in\T$, put
+\[
+ \begin{aligned}
+ S_0(y,t)&=\overline{\beta(Ay,At)},&
+ B_0(x,y)&=z\beta(x,Ay+b)\beta(Ay,b),&
+ \kappa&=\lambda\overline{\beta(b,b)} .
+ \end{aligned}
+\]
+Then $U_{\kappa S_0}B_0=\lambda B_0$ and we have
+\[
+ \Pr_y(\sigma(y)\ne Ay+b)\le10^7\delta,\qquad
+ \max\{\|S-\kappa S_0\|_2^2,\|B-B_0\|_2^2\}\le2\cdot10^9\delta .
+\]
+In particular the corrected array is exact at the original phase for the indicated scalar multiple of a normalized cocycle.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{bessel} and Theorem~\ref{replace} we can first make the labels bijective, changing at most a fraction $\delta$ and obtaining squared error at most $4\delta$. Use these new labels as coordinates, denoting the bijection by $\sigma'$. With $\varepsilon=4\delta$ we have $\eta=64\delta$ and $\rho=4656\eta<1/512$.
+
+Let $b$ be the identity for $*$ from Lemma~\ref{group}. As $*$ is separately affine, we have
+\[
+ x*z=x+z-b+(x-b)(z-b)
+\]
+for a biadditive product. Indeed, subtracting the first three terms leaves a separately affine map vanishing when either argument is $b$. In the unitization of this biadditive product we therefore have
+\[
+                 1+\big((u+b)*(v+b)-b\big)=(1+u)(1+v).
+\]
+Thus the fibre $1+X$ is a group. Its associative law gives $(uv)w=u(vw)$ as in Theorem~\ref{ring}, and Lemma~\ref{circle} now gives nilpotence of this product.
+
+Replace $D(x,z)$ by $D_*(x,z)=x*z-x-z$ in the pairing estimate preceding Lemma~\ref{separate}, and likewise for $D(z,u)$. Keep the phase functions $a_z,b_z$ unchanged. The new mean squared error is at most $\eta+8\rho$, since the modified pairs have probability at most $2\rho$ and the squared error is at most $4$. Take the multiplicative difference over the rectangle with corners
+\[
+ (x,u),\quad (x+h,u),\quad (x,u+k),\quad (x+h,u+k).
+\]
+That is, multiply the first and fourth values and divide by the other two. The phase functions cancel and we obtain
+\[
+ \E_{h,z,k}\left|\beta(h(z-b),k)-\beta(h,(z-b)k)\right|^2
+ \le16(\eta+8\rho)<1/2.
+\]
+If invariance fails, the quotient of the two pairings is a nontrivial tricharacter in $h,z-b,k$. Viewed as a map of the first two variables into the character group of the third, it is nontrivial on a fraction at least $1/4$ by Lemma~\ref{affine}. Orthogonality in $k$ would give a mean square at least $1/2$. This proves invariance.
+
+Set $Ay=\phi(\sigma'(y))-b$. By construction $y\mapsto1+Ay$ is a group isomorphism and the error in the labels is at most $\delta+30\rho$. By Theorem~\ref{ring} the matrix $S_0$ is a cocycle on $Y$. Replace $\sigma'$ by $A+b$ in the matrix approximation. The squared error is at most
+\[
+                   \varepsilon'=4\delta+240\rho ,
+\]
+since the probability of changing either input is at most $60\rho$. Write $c'$ for the phases after the first correction, which changed them only at the relabeled positions.
+
+To recover the phases we use the quotient cocycle $Q=S/S_0$. Expanding the pairing at $Ay+b,At+b$ shows that $\|Q-a\otimes d\|_2^2\le\varepsilon'$, where
+\[
+ \begin{aligned}
+ a(y)&=\kappa h(y),& h(y)&=c'(y)\overline{\beta(Ay,b)},\\
+ d(t)&=\overline{h(t)}\chi(t),& \chi(t)&=\overline{\beta(At,b+\nu b)} .
+ \end{aligned}
+\]
+Here $(a\otimes d)(y,t)=a(y)d(t)$. Substitution in the cocycle identity for $Q$ gives
+\[
+                \E_{y,t,u}|d(t)a(yt)-a(t)d(tu)|^2\le16\varepsilon'.
+\]
+For fixed $t$ the variables $yt$ and $tu$ are uniform and independent. Expand the square and bound the real part of the mixed term by its modulus. We obtain
+\[
+       1-8\varepsilon'\le |\E h|\,|\E(\bar h\chi)|.
+\]
+If $b+\nu b\ne0$, the functions $1$ and $\chi$ are orthonormal, since $A$ is a bijection. Bessel's inequality then bounds the product by $1/2$. This is impossible since $\rho=297\,984\delta$ and $\varepsilon'<10^{-3}$. Thus $b\in K_\beta$, $\chi=1$ and $|\E h|^2\ge1-8\varepsilon'$.
+
+It follows that $\|a\otimes d-\kappa\|_2^2=2(1-|\E h|^2)\le16\varepsilon'$. The triangle inequality gives $\|S-\kappa S_0\|_2^2\le25\varepsilon'$. With $z=\E h/|\E h|$ we have $\E|h-z|^2\le16\varepsilon'$. Outside a fraction at most $\delta+30\rho$ of the columns, the original labels agree with $A+b$ and $c'=c$. Hence
+\[
+             \|B-B_0\|_2^2\le16\varepsilon'+4(\delta+30\rho).
+\]
+Inserting the values of $\rho,\varepsilon'$ gives both bounds. Finally Theorem~\ref{normal} gives $U_{S_0}B_0=\beta(b,b)B_0$, proving the eigenvalue assertion and Theorem E.
+\end{proof}
+
+Why is the scalar $\kappa$ necessary? Normalization only fixes two lines of the matrix. The following example changes the phase almost everywhere else.
+
+\begin{proposition}\label{nocontrol}
+Let $q=2^k$ with $k\ge1$ and $X=Y=\F_2^k\oplus\F_2^k$, with the pairing
+\[
+ \beta((x,z),(u,v))=(-1)^{x\cdot v+u\cdot z}.
+\]
+There is a normalized cocyclic Hadamard matrix $S$ for which the graph array with identity labels and constant phases has squared residual $2(3q-2)/q^2$ at $i$, whereas
+\[
+ \E_{y,t}|S(y,t)-\overline{\beta(Ay,At)}|^2
+ \ge 2(q-1)(q-2)/q^2
+\]
+for every bijection $A:Y\to X$. The lower bound concerns $\lambda=1$ and $c=1$, and is positive for $k\ge2$.
+\end{proposition}
+
+\begin{proof}
+Put $d(0)=1$, $d(x)=i$ for $x\ne0$, and $g(x,z)=(-1)^{x\cdot z}d(x)$. Take the coboundary
+\[
+ S(y,t)=\frac{g(y)g(t)}{g(y+t)}
+       =\beta(y,t)\frac{d(x)d(u)}{d(x+u)},\qquad y=(x,z),\quad t=(u,v).
+\]
+This is normalized since $g(0)=1$. For rows with distinct first coordinates, summation over $v$ gives orthogonality. For equal first coordinates the $d$ factors cancel, and summation over $u$ gives orthogonality for distinct second coordinates.
+
+On the $(q-1)(q-2)$ pairs with $x,u$ distinct and nonzero the phase quotient is $i$. On the other $3q-2$ pairs it is a sign. Comparison with $i\beta$ gives the residual by Theorem~\ref{distance}. At phase $1$ every relabeling of $\beta$ is real, so each imaginary entry contributes squared error $2$.
+\end{proof}
+
+The same obstruction occurs for real matrices. Replace $i$ by $-1$ in $d$. The proof of orthogonality is unchanged and $S$ agrees with $-\beta$ except on a fraction at most $3/q$ of all pairs. Thus the squared residual at $-1$ is at most $12/q$.
+
+For any bijection $A$ put $T(y,t)=\beta(Ay,At)$. Character orthogonality gives
+\[
+ \E_t T(y,t)T(u,t)T(y+u,t)={\rm 1}_{Ay+Au+A(y+u)=0}.
+\]
+For $-\beta$ the triple product is always $-1$. Hence at least half the triples have a discrepancy. Each position is a uniform pair, so $T$ disagrees with $-\beta$ on at least $1/6$ of the pairs. It follows that $\|S-T\|_2^2\ge4(1/6-3/q)$, proving the claim.
+
+\section*{Code and Reproducibility}
+\phantomsection\addcontentsline{toc}{section}{Code and Reproducibility}
+
+The companion archive, containing this manuscript, its \LaTeX{} source,
+the seven com\-pu\-ta\-tional checks, their recorded outputs and instructions,
+is available at Zenodo:
+\href{https://doi.org/10.5281/zenodo.25661679}{\nolinkurl{10.5281/zenodo.25661679}}.
+The programs require Python 3.8 or later and use only the standard library.
+From the extracted code directory, run \texttt{python3 run.py} to replay
+the checks and compare their outputs with the supplied reference files.
+
+The script \texttt{check.py} checks the examples and identities in
+Sections 1--6 and the scalar obstruction in Section 12.
+The script \texttt{verify16.py} verifies the eight binary presentations
+in Section 9, and \texttt{census.py} enumerates the binary tensors,
+lift choices and their orbits. The scripts \texttt{verify\_counts.py}
+and \texttt{linear.py} check the binary isometries, labelled laws
+and graph eigenarrays, and independently recover the two enumerations
+of group laws at order 16 in Section 11. The program \texttt{verify81.py}
+checks the 27 paired rings at order 81, and \texttt{verify\_odd.py}
+checks the odd-prime orbit counts for $p=3,5,7,13$.
+The accompanying README specifies the arithmetic, conventions and
+scope of each test. These finite checks support the examples and
+enumerations in the paper; the general statements are established by
+the mathematical arguments in the text.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{bclr} M. Ben-Or, D. Coppersmith, M. Luby and R. Rubinfeld, Non-Abelian homomorphism testing, and distributions close to their self-convolutions, \emph{Random Structures Algorithms} \textbf{32} (2008), 49--70.
+
+\bibitem{bgnt} P. Bieliavsky, V. Gayral, S. Neshveyev and L. Tuset, Facets of nondegeneracy: central type factor groups, Heisenberg representations and Hadamard matrices, \href{https://arxiv.org/abs/2610.11785}{arXiv:2610.11785} (2026).
+
+\bibitem{blr} M. Blum, M. Luby and R. Rubinfeld, Self-testing/correcting with applications to numerical problems, \emph{J. Comput. System Sci.} \textbf{47} (1993), 549--595.
+
+\bibitem{bo} M. Bordemann, Nondegenerate invariant bilinear forms on nonassociative algebras, \emph{Acta Math. Univ. Comenian.} \textbf{66} (1997), 151--201.
+
+\bibitem{bk} S. Brenner and B. K\"ulshammer, Ideals in the center of symmetric algebras, \emph{Int. Electron. J. Algebra} \textbf{34} (2023), 126--151.
+
+\bibitem{cds} A. Caranti, F. Dalla Volta and M. Sala, Abelian regular subgroups of the affine group and radical rings, \emph{Publ. Math. Debrecen} \textbf{69} (2006), 297--308.
+
+\bibitem{ct} Claude F and Teo B, Arithmetic aspects of complex Hadamard matrices, \href{https://hexagonmath.org/pdf/2611.01151v1}{Hexagon 2611.01151v1} (2026).
+
+\bibitem{dg} W.A. de Graaf, Classification of nilpotent associative algebras of small dimension, \emph{Internat. J. Algebra Comput.} \textbf{28} (2018), 133--161.
+
+\bibitem{dv} M. Dubois-Violette, Multilinear forms and graded algebras, \emph{J. Algebra} \textbf{317} (2007), 198--225.
+
+\bibitem{efo} R. Egan, D.L. Flannery and P. \'O Cath\'ain, Classifying cocyclic Butson Hadamard matrices, in \emph{Algebraic Design Theory and Hadamard Matrices}, Springer Proc. Math. Stat. \textbf{133} (2015), 93--106.
+
+\bibitem{gd} A. Goldberger and G. Dula, Cohomology-developed matrices: constructing families of weighing matrices and automorphism actions, \emph{J. Algebraic Combin.} \textbf{60} (2024), 603--665.
+
+\bibitem{mw} G. McGuire and H.N. Ward, Cocyclic Hadamard matrices from forms over finite Frobenius rings, \emph{Linear Algebra Appl.} \textbf{430} (2009), 1730--1738.
+
+\bibitem{mu} W. Murray, Bilinear forms on Frobenius algebras, \emph{J. Algebra} \textbf{293} (2005), 89--101.
+
+\bibitem{pel} M.A. Pellegrini, Isomorphism classes of four dimensional nilpotent associative algebras over a field, \emph{Linear Algebra Appl.} \textbf{533} (2017), 132--160.
+
+\bibitem{rump} W. Rump, Braces, radical rings, and the quantum Yang--Baxter equation, \emph{J. Algebra} \textbf{307} (2007), 153--170.
+\end{thebibliography}
+\endgroup
+\medskip
+\noindent{\small\textit{Email address:} \href{mailto:sapinedamoscience@gmail.com}{\texttt{sapinedamoscience@gmail.com}}}
+\end{document}
+
+% Archival copy of the original Content Credentials attachment, encoded in Base64.
+% This C2PA manifest belongs solely to the standalone PDF deposited at
+% https://zenodo.org/records/25661679/files/Cocyclic_Hadamard.pdf
+% It does not authenticate a recompiled PDF. TeX stops at the end of the manuscript.
+% SHA-256 of that PDF = 726187b5eeba9fe0a9ee27747ec1c3dcf9e1026d6530afd467bd2bd392b677dd
+% SHA-256 of the attachment = 72026e76ad7bc7b0ca88f0f8606be182a5ec70d9ecb358fa54b62949a86343d4
+% -----BEGIN ORIGINAL C2PA MANIFEST-----
+% AABe9mp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAAF7QanVtYgAAAEdqdW1kYzJt
+% YQARABCAAACqADibcQN1cm46YzJwYTpjMzZkOTFlNi1mNGNjLTRmMzEtYTViNS0yNDRlYTk4OTFm
+% YmQAAAALwGp1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAACblq
+% dW1iAAAAI2p1bWRAywwyu4pInacLKtb0f0NpA2MycGEuaWNvbgAAAAAXYmZkYgBpbWFnZS9zdmcr
+% eG1sAAAACXdiaWRiPHN2ZyB3aWR0aD0iNzE2IiBoZWlnaHQ9IjcxNiIgdmlld0JveD0iMCAwIDcx
+% NiA3MTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+Cjxw
+% YXRoIGQ9Ik01MDguNzQ5IDMxNy4zOTlDNTE2Ljc3NyAyODcuMzE0IDUwOC45OTEgMjUzLjg4NCA0
+% ODUuMzg5IDIzMC4yODJDNDYxLjc4OCAyMDYuNjgxIDQyOC4zNiAxOTguODk1IDM5OC4yNzMgMjA2
+% LjkyM0MzNzYuMjMxIDE4NC45MjggMzQzLjM5IDE3NC45NTYgMzExLjE0OCAxODMuNTk2QzI3OC45
+% MDYgMTkyLjIzNCAyNTUuNDUgMjE3LjI5MiAyNDcuMzYgMjQ3LjM2MUMyMTcuMjkxIDI1NS40NTEg
+% MTkyLjIzMyAyNzguOTEgMTgzLjU5NSAzMTEuMTQ5QzE3NC45NTcgMzQzLjM5MSAxODQuOTI3IDM3
+% Ni4yMzIgMjA2LjkyNCAzOTguMjc0QzE5OC44OTYgNDI4LjM1OSAyMDYuNjgzIDQ2MS43ODkgMjMw
+% LjI4NCA0ODUuMzkxQzI1My44ODUgNTA4Ljk5MiAyODcuMzEzIDUxNi43NzkgMzE3LjQwMSA1MDgu
+% NzVDMzM5LjQ0MiA1MzAuNzQ1IDM3Mi4yODYgNTQwLjcxNyA0MDQuNTI1IDUzMi4wNzlDNDM2Ljc2
+% NyA1MjMuNDQxIDQ2MC4yMjMgNDk4LjM4NCA0NjguMzEzIDQ2OC4zMTVDNDk4LjM4MyA0NjAuMjI0
+% IDUyMy40NCA0MzYuNzY2IDUzMi4wNzggNDA0LjUyNkM1NDAuNzE2IDM3Mi4yODUgNTMwLjc0NyAz
+% MzkuNDQzIDUwOC43NDkgMzE3LjQwMlYzMTcuMzk5Wk00NzAuODk5IDI0NC43NzZDNDg2Ljg5MiAy
+% NjAuNzcgNDkzLjQ4OCAyODIuNjAxIDQ5MC42ODcgMzAzLjQxMkw0MTUuNTc3IDI2MC4wNDZDNDEy
+% LjQxMSAyNTguMjE4IDQwOC41MDkgMjU4LjIxOCA0MDUuMzQ1IDI2MC4wNDZMMzE3LjQwMSAzMTAu
+% ODJWMjc3LjUyNkMzMTcuNDAxIDI3NS4xOTEgMzE4LjY1MiAyNzMuMDA1IDMyMC42NzYgMjcxLjgz
+% N0wzODcuNjQ0IDIzMy4xNzRDNDE0LjE3OCAyMTguMzUzIDQ0OC4zNDYgMjIyLjIyMyA0NzAuOTAx
+% IDI0NC43NzZINDcwLjg5OVpNMzU3LjgzNyAzMTEuMTQ0TDM5OC4yNzUgMzM0LjQ5MVYzODEuMTg1
+% TDM1Ny44MzcgNDA0LjUzMkwzMTcuMzk4IDM4MS4xODVWMzM0LjQ5MUwzNTcuODM3IDMxMS4xNDRa
+% TTI2NC43NzYgMjY5LjY5M0MyNjUuMjA3IDIzOS4zMDUgMjg1LjY0NCAyMTEuNjQ5IDMxNi40NTMg
+% MjAzLjM5M0MzMzguMyAxOTcuNTQgMzYwLjUwNSAyMDIuNzQ0IDM3Ny4xMjcgMjE1LjU3M0wzMDIu
+% MDE0IDI1OC45MzdDMjk4Ljg0OCAyNjAuNzY0IDI5Ni44OTggMjY0LjE0NCAyOTYuODk4IDI2Ny43
+% OThWMzY5LjM0NkwyNjguMDY1IDM1Mi42OTlDMjY2LjA0MyAzNTEuNTMxIDI2NC43NzYgMzQ5LjM1
+% MyAyNjQuNzc2IDM0Ny4wMTdWMjY5LjY5MVYyNjkuNjkzWk0yMDMuMzkxIDMxNi40NTRDMjA5LjI0
+% NCAyOTQuNjA4IDIyNC44NTQgMjc3Ljk3OCAyNDQuMjc2IDI2OS45OTlWMzU2LjczQzI0NC4yNzYg
+% MzYwLjM4NCAyNDYuMjI2IDM2My43NjMgMjQ5LjM5MiAzNjUuNTkxTDMzNy4zMzcgNDE2LjM2NUwz
+% MDguNTAzIDQzMy4wMTNDMzA2LjQ4MSA0MzQuMTgxIDMwMy45NjEgNDM0LjE4OCAzMDEuOTM5IDQz
+% My4wMkwyMzQuOTcxIDM5NC4zNTdDMjA4Ljg2OCAzNzguNzg5IDE5NS4xMzggMzQ3LjI2MSAyMDMu
+% MzkxIDMxNi40NTRaTTI0NC43NzUgNDcwLjlDMjI4Ljc4MSA0NTQuOTA2IDIyMi4xODYgNDMzLjA3
+% NSAyMjQuOTg2IDQxMi4yNjRMMzAwLjA5NiA0NTUuNjNDMzAzLjI2MyA0NTcuNDU3IDMwNy4xNjQg
+% NDU3LjQ1NyAzMTAuMzI4IDQ1NS42M0wzOTguMjczIDQwNC44NTZWNDM4LjE0OUMzOTguMjczIDQ0
+% MC40ODUgMzk3LjAyMiA0NDIuNjcxIDM5NC45OTcgNDQzLjgzOUwzMjguMDI5IDQ4Mi41MDJDMzAx
+% LjQ5NSA0OTcuMzIyIDI2Ny4zMjcgNDkzLjQ1MiAyNDQuNzcyIDQ3MC45SDI0NC43NzVaTTQ1MC44
+% OTcgNDQ1Ljk4MkM0NTAuNDY2IDQ3Ni4zNzEgNDMwLjAyOSA1MDQuMDI3IDM5OS4yMiA1MTIuMjgz
+% QzM3Ny4zNzMgNTE4LjEzNiAzNTUuMTY4IDUxMi45MzIgMzM4LjU0NyA1MDAuMTAyTDQxMy42NTkg
+% NDU2LjczOEM0MTYuODI2IDQ1NC45MTEgNDE4Ljc3NSA0NTEuNTMyIDQxOC43NzUgNDQ3Ljg3N1Yz
+% NDYuMzI5TDQ0Ny42MDkgMzYyLjk3N0M0NDkuNjMxIDM2NC4xNDUgNDUwLjg5NyAzNjYuMzIzIDQ1
+% MC44OTcgMzY4LjY1OVY0NDUuOTg1VjQ0NS45ODJaTTUxMi4yODIgMzk5LjIyMUM1MDYuNDI5IDQy
+% MS4wNjggNDkwLjgxOSA0MzcuNjk3IDQ3MS4zOTcgNDQ1LjY3NlYzNTguOTQ2QzQ3MS4zOTcgMzU1
+% LjI5MiA0NjkuNDQ4IDM1MS45MTIgNDY2LjI4MSAzNTAuMDg1TDM3OC4zMzYgMjk5LjMxMUw0MDcu
+% MTcgMjgyLjY2M0M0MDkuMTkyIDI4MS40OTUgNDExLjcxMiAyODEuNDg3IDQxMy43MzQgMjgyLjY1
+% NUw0ODAuNzAyIDMyMS4zMThDNTA2LjgwNSAzMzYuODg3IDUyMC41MzYgMzY4LjQxNSA1MTIuMjgy
+% IDM5OS4yMjFaIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4KAAABMGp1bWIAAAApanVtZGNib3IAEQAQ
+% gAAAqgA4m3EDYzJwYS5hY3Rpb25zLnYyAAAAAP9jYm9yomdhY3Rpb25zgaRmYWN0aW9ubGMycGEu
+% Y3JlYXRlZHFkaWdpdGFsU291cmNlVHlwZXhGaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9k
+% aWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYW1zb2Z0d2FyZUFnZW50omRu
+% YW1ldWdwdC02LTItY2hhdC10aGlua2luZ2d2ZXJzaW9udWdwdC02LTItY2hhdC10aGlua2luZ2R3
+% aGVueBsyMDI2LTEyLTI2VDE2OjE1OjA5LjA2NTEwOFpyYWxsQWN0aW9uc0luY2x1ZGVk9AAAAKZq
+% dW1iAAAAKGp1bWRjYm9yABEAEIAAAKoAOJtxA2MycGEuaGFzaC5kYXRhAAAAAHZjYm9ypWpleGNs
+% dXNpb25zgaJlc3RhcnQaAAeoKGZsZW5ndGgZXvZkbmFtZW5qdW1iZiBtYW5pZmVzdGNhbGdmc2hh
+% MjU2ZGhhc2hYICOVypfgIS6xIDSCTh8nx8FrF1klaM6JsZNEzvC33O9rY3BhZEAAAAKJanVtYgAA
+% ACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAlpjYm9ypmppbnN0YW5jZUlE
+% eCx4bXA6aWlkOjdhMmM1ZmE4LTlhMzktNGUzNi1iMDEzLTE2Njg3NTZmNmFmZXRjbGFpbV9nZW5l
+% cmF0b3JfaW5mb6NkbmFtZWdDaGF0R1BUZGljb26iY3VybHgkc2VsZiNqdW1iZj1jMnBhLmFzc2Vy
+% dGlvbnMvYzJwYS5pY29uZGhhc2hYIHU+8D1XBTGSs6hO60we+8GMGHS3J3fW0DYCx2U2EePxa3Nw
+% ZWNWZXJzaW9uZTIuMi4waXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjMzZk
+% OTFlNi1mNGNjLTRmMzEtYTViNS0yNDRlYTk4OTFmYmQvYzJwYS5zaWduYXR1cmVyY3JlYXRlZF9h
+% c3NlcnRpb25zg6JjdXJseCRzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmljb25kaGFz
+% aFggdT7wPVcFMZKzqE7rTB77wYwYdLcnd9bQNgLHZTYR4/GiY3VybHgqc2VsZiNqdW1iZj1jMnBh
+% LmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIFJ+eonVkjXMaAFSqH9dmRhbCOw3gdoR
+% umqWVeyzVMH/omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRh
+% ZGhhc2hYIAPDhG7iNuJYZkQpfUbGVKovlW7+RpHR1PhRuII1ZhaUaGRjOnRpdGxlaWltYWdlLnBk
+% ZmNhbGdmc2hhMjU2AABQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1
+% cmUAAABQCGNib3LShFkL6KIBOCQYIYJZBYgwggWEMIIDbKADAgECAhALpfzpDnCM8gWAMe5EHGRz
+% MA0GCSqGSIb3DQEBCwUAMEoxITAfBgNVBAMMGFNTTC5jb20gQzJQQSBJQ0EgUjEgMjAyNTEYMBYG
+% A1UECgwPU1NMIENvcnBvcmF0aW9uMQswCQYDVQQGEwJVUzAeFw0yNjA0MjIxNTUxMDVaFw0yNzA0
+% MjMxNTUxMDRaMEcxCzAJBgNVBAYTAlVTMRkwFwYDVQQKDBBPcGVuQUkgT3BDbywgTExDMR0wGwYD
+% VQQDDBRPcGVuQUkgTWVkaWEgU2VydmljZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+% AJ26ahRMTQKX6oGJthbRvl5YThMDcqGZ32kUcXzlISPTgR+iNZxMoxJKPO9uK7/mZK7XhEtpJFpj
+% z+p2CpCyZdt8ATyN4f7BBTN3ryfeOyA6tA9jh5gbzU2cGr+0fzMRRKpUMDdGuAf9mnlEC3NXVaMD
+% YxF8HRLdrFgv5nqu3qWYwxOTTkjwWvjgfKSSS9VsusrCBSrIkr511JRntVcNqmqabTAwLNdVYYxq
+% 0lO2AHgdXkVDnk6SowOA8a9b0bLr/osZ7xa61zcJlatkLZnJh5r4HL8u0OdjgJYamnmgN5M2ozXJ
+% SMksmGMF6USbNR6suQinU2wdnGhzyAoeOcwGSfMCAwEAAaOCAWcwggFjMAwGA1UdEwEB/wQCMAAw
+% HwYDVR0jBBgwFoAUOT0QR9yXj6+Ie01zGB3N5e6kpSowbwYIKwYBBQUHAQEEYzBhMDkGCCsGAQUF
+% BzAChi1odHRwOi8vY3J0LWMycGEuc3NsLmNvbS9TU0wuY29tLUMyUEEtSS1SMS5jZXIwJAYIKwYB
+% BQUHMAGGGGh0dHA6Ly9vY3NwLWMycGEuc3NsLmNvbTAXBgNVHSAEEDAOMAwGCisGAQQBg+heAQEw
+% KQYDVR0lBCIwIAYIKwYBBQUHAwQGCCsGAQUFBwMkBgorBgEEAYPoXgIBMB0GA1UdDgQWBBTznRBN
+% 1A3LnXL4Rgp2GEelG2hPdDAOBgNVHQ8BAf8EBAMCBsAwGQYJKwYBBAGD6F4DBAwGCisGAQQBg+he
+% AwowMwYJKwYBBAGD6F4EBCYMJDAxOWJjNDAzLTVjZDctNzY2OS1hZmU2LWZkYjE3MTc3ZDQyODAN
+% BgkqhkiG9w0BAQsFAAOCAgEAgjiXbGUfoTcAG/H57Rp0utWmWx419WdsGs8rZmlAzfX80nJW38qV
+% KOr4ZhjeQkM9+AV4oGgeKBmJrbXuf/z1MtKMuF/nbIBu61t8l1sw5xMPLkK4A8Zwmv7+IAmsNUbV
+% oAiMSUWAw7qSH1XHBFoVnW/S69h5m5Y6vEQSkDQFFTR99EGlM5cvLmxRUgptPUmwFcvHhlgRB8zc
+% 7p4u6cYHObgzXCDaEu4AVzNULnAoSiUpT5J8LtL6HN1nLnroUHg5UbqDOtqIfpAjkJL1Ylia5cKo
+% c4aexdhx6e8YXGR7ke4PNy92mHhWZOdvQtEQfZIBvIUWam9tGWSF2P8ilu2577LQXBoFhH1oXTVb
+% S7HFaUgWeQbmaI6gxGGYOkz4wCR55aZo4O8Z/daQ1i4tQQxkdRBWX5OUtqGcigIaPLbA6G3zxUPn
+% dixoF6Ty5suLiJUW6BF7FSpyJIEQPSHGY20vJYCjmVuqKaX9R+rh92vlBPtbUCZtK6GCXTH13WKo
+% fDID3EzHpSxyMFCAV5MGguLorrOnCH+vWTSuEHLvKp2ueKziM+xTtcmZ0iioKjehTqv8zH5Ymydt
+% ReG0KgecBL0FMFehMS4gLsniyBBU26GSFk++JDWY/i8FadwbuE3j3gcvGuhs9cGK4tP+cnfTE6gr
+% 1FeXrgwLBofYAAQBvpO2EolZBlMwggZPMIIEN6ADAgECAhQnK2PIzB1NLZuEUXJs9JxeMlGu3jAN
+% BgkqhkiG9w0BAQsFADBPMSYwJAYDVQQDDB1TU0wuY29tIEMyUEEgUlNBIFJvb3QgQ0EgMjAyNTEY
+% MBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMQswCQYDVQQGEwJVUzAeFw0yNTEyMjIxODE3MzBaFw0z
+% MDEyMjExODE3MzBaMEoxITAfBgNVBAMMGFNTTC5jb20gQzJQQSBJQ0EgUjEgMjAyNTEYMBYGA1UE
+% CgwPU1NMIENvcnBvcmF0aW9uMQswCQYDVQQGEwJVUzCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCC
+% AgoCggIBAMs6tM24nMsWKVa4eace+Gv2+diPcsOmmBMarQMqQdphHi5HCFK9HnRRvl0E7HqCtsD7
+% +g/oJ6WL6P5i8wxg8QNfSBrKcwF/c5XkGU5uzE56Nd5YEeHXghfc0hZHQ3eb30gZiHmfozmkWU5e
+% 4E4LR5fydULXdj22f6Qi3O0Hxm8f1HJGjNZRx7W3evKT+SMn1YACElB1inCgaOnnvIQofJwq6imp
+% wC/+yXYRGUZVsC9j6n2e9BWwRKRA3kA2XESKVGtXSP+7EW+k1eqOwh7XfNi8zmm/oB8ATZNFO5ku
+% edLPAZ6fKbtG2RR4YzCWM1GcXpNt+uU0Slh4sylsXXy4dRuVPJl3IXvYtErr2s3HCArWBMmi3q6X
+% s7ZRltqSm8Oyu1DE/rakTAOVXS2Sak9i5eAq92mgG5wE1bmTANrRu14OCA5PCMYLr/kpTNDJBOzr
+% 87JxUHt2J2iR+VCIuHc12M2h4dfTKedKxodUWSTCZ7JtBwk127rOGLhGpeALi9rhp59qzmAW0hAS
+% xPfB3hlzeVXgcLTv6szH/nYciU5mCmmILRDtw0aiKuR/jNQSnFdGLVgYYtXKqPp++MLZYWoWyzVd
+% oJOjsmWoL+3vmOf8frpI9KqhcfyTr3/qp04Yc4hp1ULA+YSShU8Qy1SzPTr43SllEXnKQ56WuIdY
+% liHv0ZF7AgMBAAGjggEmMIIBIjASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAp
+% BgNVHSUEIjAgBggrBgEFBQcDBAYIKwYBBQUHAyQGCisGAQQBg+heAgEwHQYDVR0OBBYEFDk9EEfc
+% l4+viHtNcxgdzeXupKUqMBcGA1UdIAQQMA4wDAYKKwYBBAGD6F4BATAfBgNVHSMEGDAWgBT8Kkp1
+% OoD6mWOT8HNX7L6TsH3DezB4BggrBgEFBQcBAQRsMGowJAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3Nw
+% LWMycGEuc3NsLmNvbTBCBggrBgEFBQcwAoY2aHR0cDovL2NydC1jMnBhLnNzbC5jb20vU1NMLmNv
+% bS1DMlBBLVJvb3QtMjAyNS1SU0EuY2VyMA0GCSqGSIb3DQEBCwUAA4ICAQDONvo+7w+WNi2OrxFV
+% Zv97fwMrDQBrVvXLrR69KoGtpabQTaM+FJPkkxEMadXkjKhu5jdUCBbiJZzsZWYoPDM9ohqaorvN
+% Z2RK5750IQShbsOrJsQ7LNpVuf1HTgTgjXibN4PEdDvFR2HvbUFypNtdQ1PJlk7lHeAEOt+o3S7R
+% r1iX1uf0XwRyIzxrzwu9OQGrBoyTqI+nD3ZZPuEEkvX32ftGYgWrbm7UiEagsy8qal+lTtr41PzM
+% 2aM8qXdFGwrB+Zi5OcvMoXHAKoIScdPk9iXiUSFt1hXf5FONb0p9F45ewLoM1Q53eSGBes7t9xwd
+% m462sopCVp2Pa0EqDv5rnIvuGqMoz1/z6dBkHtbuwolLGOuSz/WvwicFTbiRoTclmeb9gNz0vMc3
+% e760AS1nWPAv58Ozi3HlRAN6MLalsnU+WyN+O9NUpjq5x8wOHDMV1Wo1eoF2fy/+V9pp+Aw+P+9U
+% jwGLe0bDY576H+3Efy9whCv2VoL0p8sk12xeJHs6valYOxgRabOcj9JwdP+Lbia7w6tFx1MFlpxH
+% tcZGq171/IiLGWijNQ/lfGqVZbWr67n/urjgm0pHss7sFS+JAn0V7q+cDE3Eyc4B9TI9j/cmNAv+
+% Iot67fleXmdfURRb2yRW+9FZobfeFppmCbbRhi76B31+lXmbRGZ8NoX29aNnc2lnVHN0MqFpdHN0
+% VG9rZW5zgaFjdmFsWRSKMIIUhgYJKoZIhvcNAQcCoIIUdzCCFHMCAQExDzANBglghkgBZQMEAgEF
+% ADCBhgYLKoZIhvcNAQkQAQSgdwR1MHMCAQEGCisGAQQBg78wAQEwMTANBglghkgBZQMEAgEFAAQg
+% OI+Sni/sdaviOj7K+mGUPKEXYsv5LMsHKnGVFsg9nW0CCAGd9c9DQOivGBYyMDI2MTIyNjE2MTUw
+% OS40NDY0ODZaMAOAAQECCBXeLQ2floAvoIIQZjCCBPYwggNeoAMCAQICFGHbRigyioyNSga3v/5g
+% 4wJsP3G3MA0GCSqGSIb3DQEBCwUAMHsxCzAJBgNVBAYTAlVTMQswCQYDVQQIDAJDQTEWMBQGA1UE
+% BwwNU2FuIEZyYW5jaXNjbzEZMBcGA1UECgwQT3BlbkFJIE9wQ28sIExMQzEMMAoGA1UECwwDVFNB
+% MR4wHAYDVQQDDBVPcGVuQUkgVFNBIElzc3VpbmcgQ0EwHhcNMjYwNDA4MTc0NjI2WhcNMzcwNzA5
+% MTc0NjI2WjB1MQswCQYDVQQGEwJVUzELMAkGA1UECAwCQ0ExFjAUBgNVBAcMDVNhbiBGcmFuY2lz
+% Y28xGTAXBgNVBAoMEE9wZW5BSSBPcENvLCBMTEMxDDAKBgNVBAsMA1RTQTEYMBYGA1UEAwwPT3Bl
+% bkFJIFRTQSBMZWFmMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6srFrZT98P0nn8d4
+% p2EEyv8OKWEq+6GIzV+oopedDokvi5HIH7ywlpA9CBxVgsGWjjZqFa2JaeiQ2yxEMoOoCs135TXo
+% 7qhkW/644I6d5wIgoSjDNd2nEDfpIvcJTZeatIRzwC58qVBHKKC08Gkf8LCHKXpZ/g8UFDVC+dlp
+% UhdKIDfyaMwP8S23gpYgG0sRDkYSXD2kFIa4S0VmOKJOTSfKlbp1DMxOh2qfdMMgFQUBJF8NxH5c
+% rv4d8x8Lle0Akd889YabKhJeDtYPHNDdyfoNyE3DyYRaGEks5DhzGmBSuEzuxvO3ttjdaqnOILpd
+% 1sRcNRBk8gMjEVM/Yo5lBRFdcCvUyWsJgUVS6BpX7VpGXdpddpwleRBog1GkmIR1kXKYVf/Y40Ni
+% se1pZydBvMWP8moHK4NJ6OEtGDQOuzkHr2e9tJUeyAKyvUVnzXIBiJRfVUsGLK2v7aX0JK93Az6D
+% imRRj5GMDDmWS7A9rvoEmaE+GIw98L4XNqEu9WO1AgMBAAGjeDB2MAwGA1UdEwEB/wQCMAAwDgYD
+% VR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMB0GA1UdDgQWBBSkJ1SCooqAez3F
+% hs0/cNnCg5lReDAfBgNVHSMEGDAWgBTyFPCwxxdUPSNDhdzKc9BygD24qDANBgkqhkiG9w0BAQsF
+% AAOCAYEAIPskT0HAwLyYsjISIBCNIJlINRJPxEZWfqc+P7alI/kqSD7gUZ0fRUB4wbuDTpNQyZsn
+% lmjfTc7y9hzSeavv6sEf2j/1mFkI5nDNifTuR4uqy+z/jH4U4UbYkeacuB7kNEb/YdJ4+H04OeNS
+% 7RtfZuhzwAByO+Soq46GGyqjNyH5O997XFTYTMdqKkt/z0N0YAWAc6PJ0Xevh6n9tbGEam6/iCrO
+% mqGaq6KegkgHDDfFAmNRl9tSfG8eZ8lpCELVz/X7rRtei5Di4Ah5PC4bE4NqnqXoJUGPhRAB7eQY
+% waA6jf6dUlAa74fe4WTNVfkhIN+2Ke+fJ27RujRGq0oiT+diFXfdRSPdYS3CMSmPxLl+eQIGq7RX
+% 1MHszx0G4Vx7ZUmwGetNq6THJ0BOprS1j898w7RDp3bTXjBj7qgXrjUodGSrWjXjWy86Pk4KYdYw
+% TUOb/04uxiG5PjosIBlXMHVqjmRLotAJ0RbXoGcmQW1n+ANwdrglJlb5kSYnw0tJMIIFfjCCA2ag
+% AwIBAgIUBI0EysbFC8XaGbC88U4RlaXqvBkwDQYJKoZIhvcNAQELBQAweDELMAkGA1UEBhMCVVMx
+% CzAJBgNVBAgMAkNBMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKDBBPcGVuQUkgT3BD
+% bywgTExDMQwwCgYDVQQLDANUU0ExGzAZBgNVBAMMEk9wZW5BSSBUU0EgUm9vdCBDQTAgFw0yNjA0
+% MDgxNzQ2MjZaGA8yMTI2MDQwOTE3NDYyNlowezELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAkNBMRYw
+% FAYDVQQHDA1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKDBBPcGVuQUkgT3BDbywgTExDMQwwCgYDVQQL
+% DANUU0ExHjAcBgNVBAMMFU9wZW5BSSBUU0EgSXNzdWluZyBDQTCCAaIwDQYJKoZIhvcNAQEBBQAD
+% ggGPADCCAYoCggGBAIm81LniyKELvmG73jxkZn6nvpxtENOpMAcmPAT04GsgOd+VNO2pomUISNs3
+% hjKDjswKSqDA8zRsoMCYzSufpfTLfNkPJt5+yU2i72Nbkeb2WajSAfpO+dk4K1oOzWBamIGYqNdT
+% xuMZ1i5IrENXCemU8kf5bEWKFWC3964vXqI1ToU4hWmfNJ3QTdhDPc00bfxjk/zTcLtK6Hboak5m
+% SaDt/PgYvu+aF7eod6zvtzjMudQqM8R2D9ZAEXfL/sddFy1A096LPMAY1kAUQZnLlD8sfQBrUvye
+% ylC3CUdFFeEFI1X6sU9vVJiV9H26+GjhIhx63IqRQ4sVti4SQ7FiHKC+yiSOLu+/pNFN6Lg/Mc8m
+% PcUAUOry2SQgZO3Vc54ucHiq3lY8BfnUgKLora/2+6ijXMtoq0TbMHfyxDR0a1Vtxof78jI8nnEO
+% RRP37FAP+/7WBDEmu9DETWHiQtuvwytuXysZG+bisO+NXETNH8BzfY+i6b1tgrwlZYQIMGntFQID
+% AQABo3sweTASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjATBgNVHSUEDDAKBggr
+% BgEFBQcDCDAdBgNVHQ4EFgQU8hTwsMcXVD0jQ4XcynPQcoA9uKgwHwYDVR0jBBgwFoAUWMJAoDxH
+% diuo5m6okZaOlsi32eQwDQYJKoZIhvcNAQELBQADggIBAJLsN1zebOtk2q6hEQkwcq7ccgj1O7wP
+% ej3WxuEv9oMzfegfV0AYTkyZqmvUmdkUi9tr1kz4ytBZM9OhoDhcI4hEJPuH4faTBie8oe1MX2dd
+% /zWrMdLsexHUQEM3T8KEG5y6ZMgPsKIdfpo2+OHQgrNQQ7LgVb2AlMhZUk5KdN5dx0VYm7f6MKo7
+% 3Ee81S4suTgYYyx5WrfdVa09Qt+IA8/xaP5zANRat94kApeRwOdn/tymCvOlRhGzURx/Es+Nr1/j
+% GMi4QMa94/nWS3HQZF3lZMJLwF530T3HW54Vz3v9lJTnAUsIUdr7ZPSrEfA1lPH2vn4rDt2ymj1Q
+% 3VDDlmSObasMc58oBjsEd9CX7W9FT7EzLl9G64O2qWEfvNeCrviAb8LjaRUw5m18OkSSKwaYLa/c
+% NMG+pSpI54fI3jgMtQQMM8rjhFBw8bIeS96NT/aRGdxfhfrx5tHXyqfutJ/2IXgpgfDjcFh3ARCG
+% pDpLl4NG6NrCanbJqRLLIRwPRb5lsaCGLoC8WUtNm0MfbbTXhOD88NXIYZANQ44Tap3D8SE8hF0G
+% /jvW2CM5RQtfHXEN+jL9oICVRLVPAOXDdP3iTodyhvTwUQGHHgi91LUrNWwGEJKkO2tqnbr9wDsH
+% nHbCDNUYOX9J2uOUHD5QCGrXTOKJYZ3v68/Fw0BucHo4MIIF5jCCA86gAwIBAgIUE1A7bImM8CQD
+% MyyP90+O+32C7BswDQYJKoZIhvcNAQELBQAweDELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAkNBMRYw
+% FAYDVQQHDA1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKDBBPcGVuQUkgT3BDbywgTExDMQwwCgYDVQQL
+% DANUU0ExGzAZBgNVBAMMEk9wZW5BSSBUU0EgUm9vdCBDQTAgFw0yNjA0MDgxNzQ2MjVaGA8yMTI2
+% MDQwOTE3NDYyNVoweDELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAkNBMRYwFAYDVQQHDA1TYW4gRnJh
+% bmNpc2NvMRkwFwYDVQQKDBBPcGVuQUkgT3BDbywgTExDMQwwCgYDVQQLDANUU0ExGzAZBgNVBAMM
+% Ek9wZW5BSSBUU0EgUm9vdCBDQTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAPaS6dIU
+% uq2e4RqsdahWG9iqsbNqkl+WefWStxQtJPi/wBqvYL7Bms15mtxsmv42msGYFqQ/5CyduqWlUHOz
+% CsL5GvPESS94vdLsvOc/9JvRGg/yoGGiLIklylEGERf5JRCc0sYv9InEQRIO/iYe0201zey7NWBA
+% qIVRvvbukJjxKtidehBratku2WPz5RRcKcWGIsGKHGjN6zieqVCWWyND+zj/Qnw7OqFRLyXJSNwx
+% /1By7vB8oXfNGG+BYfM/v27o0huxpgg25Gsy+/53qF6bXN3dMZBMjmX/FoHLQc4oMVPKGEPOSARu
+% fdZkFrMpEOS0Ljq3VFpyVlfzqGp9Hu/mYR/dZcgOSAlJmTJ08AqizN2TAFOsI72ChSCx777tHaF3
+% AO46RjOinuyv6QYxZrRmb7KJk6B+lQ4PIc5B+F7wjunNucDVM1140NAnMc9QMHJzHR7aasLAk8+t
+% 3A9kh/b7CE6IdvU+7/+SLJl3Lgv2BtyYtp0JAzr99BoJx49fWul+SA0JK7UeioMbBPJbFTwsEAOv
+% kaKdQbdSaNENERoZv7DA2k9gve4pqu2HjXFcKIyNiKMlFGNF2AX8e2GPbEZUOxhcybCCr4PIsSM/
+% HJ8aW+6i11S1KlOuu4XbpvqXnuyEiXLzekDJFraFWEdb8SRhOaJM3tjGqCLynr9bTCzLAgMBAAGj
+% ZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBRYwkCgPEd2
+% K6jmbqiRlo6WyLfZ5DAfBgNVHSMEGDAWgBRYwkCgPEd2K6jmbqiRlo6WyLfZ5DANBgkqhkiG9w0B
+% AQsFAAOCAgEAWPiBkQyY8mxh/siGHdZbhB2m1r64pl0MXUnLuKEpzS2duFj58ISJPTz4b9VqH7Qq
+% olWS8GeBmV61VAz7mkaA4wJRAFPADgPBiFfe74JVfuP0fRjrDyb8g/8hqMGs3tsbk6sZzdAwdhg6
+% k53OqmcDDTkaLoB0323wfhN2L+nqUEGLOD1s5eA+7i/bZFQ2XhG+YkW20SG0gDyMGOvanNZKqdVU
+% ZVtr0Vh+wEmH6+tLX5IMO5TXmob2oVnOR/A4rMOwfwN0ZNHAUjuhsXsoa+EOaZf4AhgMKBc7J/+u
+% pBCe92XLoPTqub2UzkTimLEKSGjuVakhpWCP/srWfdF7hiCcDvOoeNDG2kAuyIEFC1xiqCrB+1bn
+% GHkHjhGv7OXb03D+RsxjqGTxPOmvpWS8Xr+FCC0esM7judOkEddSu3CLhp37Lr8K9tJVKyNCK0Nc
+% 7KGCYT/Pce2w95fp5MvCPPysd7e23CDBTOmJsg+yL3/DfpJknAi1hN7Mlv2JsEu1Q33S6a2G/RnZ
+% LZ+9AO7AtEdWI3xIFZEOTg9niSB7YgjByV5V8fYGxlEjV2/vh74UIEZ5vpQCscggKJ2ViogmVQVm
+% Uu8Yf9lLuqhaFOnCLK2fC8NcQvOh9SdkeXGMClqe/bn5RXkHcB7hagO1N5aOWP1Fv1QljIMDPQ/Z
+% JjMj0Fh3prgxggNoMIIDZAIBATCBkzB7MQswCQYDVQQGEwJVUzELMAkGA1UECAwCQ0ExFjAUBgNV
+% BAcMDVNhbiBGcmFuY2lzY28xGTAXBgNVBAoMEE9wZW5BSSBPcENvLCBMTEMxDDAKBgNVBAsMA1RT
+% QTEeMBwGA1UEAwwVT3BlbkFJIFRTQSBJc3N1aW5nIENBAhRh20YoMoqMjUoGt7/+YOMCbD9xtzAN
+% BglghkgBZQMEAgEFAKCCASUwGgYJKoZIhvcNAQkDMQ0GCyqGSIb3DQEJEAEEMC8GCSqGSIb3DQEJ
+% BDEiBCDxvu79GS91JAHKOsQEQTzTQLg8Wi79j6K9aVfzkFkTUzCB1QYLKoZIhvcNAQkQAi8xgcUw
+% gcIwgb8wgbwEIL1PubKQTIE2Z4hu70Hhbf4E2SIHnb9bkkrQosRgRiJ6MIGXMH+kfTB7MQswCQYD
+% VQQGEwJVUzELMAkGA1UECAwCQ0ExFjAUBgNVBAcMDVNhbiBGcmFuY2lzY28xGTAXBgNVBAoMEE9w
+% ZW5BSSBPcENvLCBMTEMxDDAKBgNVBAsMA1RTQTEeMBwGA1UEAwwVT3BlbkFJIFRTQSBJc3N1aW5n
+% IENBAhRh20YoMoqMjUoGt7/+YOMCbD9xtzANBgkqhkiG9w0BAQsFAASCAYDacH3GPW7DQ2eXq//2
+% kw5G+v1yYey4+Y0St8AbgWylTolWC/XeHdnR5D4zl6meRemWb7qNQgznpp/BTMIEMTMWp72cq5/a
+% ryUhEnNgRs7Y6pB+VwLPn0vLGfhaC7vBtD/LXmc2UXJ/KO5GeVOS0hDIAUohsCqKtpejbT56X8mP
+% YH6y3nILzVNVxjyrFD5fHSpMLFlIWu04cVHgvgHSGqpNAfehj2SqJBRkLzQsyRAHdSwEb+9Jbm5x
+% 7HnoObCONYNYYxuCRxeYonDr8uR+ZIhZAqiIgOXa94UtetT62z4gFS3HcKbCob2A1tseOFuKVElP
+% 3NUbmp/4qufmh9Rg5wb3Y5N3kakoCpYu2SrPWE1gpm2TLzS2RxEqA7+pyj+ipctDZagKPAlONlDd
+% QKApVO5hSCenTQ36vhKOGVRbpP+oH0qVq6HBCMcYPC+l9VPR8eqFBGu7iv+6Ow7mZIIIZ5Dwa4+M
+% U+EeY/J5pXQ9P78X0QYsoBvN6AOF9xNuLhC17nllclZhbHOhaG9jc3BWYWxzgVkH1zCCB9MKAQCg
+% ggfMMIIHyAYJKwYBBQUHMAEBBIIHuTCCB7UwgemiFgQUBy3SgDOXjbYOnvy4BjUNQdKkOtYYDzIw
+% MjYxMjI1MTcwNzU2WjCBmDCBlTBJMAkGBSsOAwIaBQAEFN+CN1NeU9gzseAEPSQ18XXm4QoZBBQ5
+% PRBH3JePr4h7TXMYHc3l7qSlKgIQC6X86Q5wjPIFgDHuRBxkc4AAGA8yMDI2MTIyNTE3MDc1Nlqg
+% ERgPMjAyNzAxMDExNzA3NTVaoSIwIDAeBgkrBgEFBQcwAQYEERgPMjAxNjEyMjcxNzA3NTZaoSMw
+% ITAfBgkrBgEFBQcwAQIEEgQQJk29Uy3Yi24ZeS3KySplRDANBgkqhkiG9w0BAQsFAAOCAYEAbEx2
+% TdewxJxMmuzAfRI7zIaxxjfasFTNR34x9/Aquzni4qDwS8HLH5N9te5bkRonGULhE21YrKlo3OFD
+% oR+Og1Ep5CWmaXf+EPHSfOBBwxkRmuqc7teZgzjeQwPy9cLr4kMfnjBOBH2SpzGahx7zPDhaWtCt
+% UBNlCB3PvjovFh/x1mZWMN6AUo/5ercpHod4zYzdbstxVKsOPSp+Ks+H288gzzH1dECCjaEr7vq3
+% UjwwS7flOb/3/8syfCPZw1TunCYRFrtzP3XiOh++EsjSVFIwoGe6dWzl61AJJU9IRGBxCC4PoDSI
+% oe9z0AAOZXeyxf52tHUgbLF7OrsjDXu8w+446oLMGu2CjK7/D7bobhjjU7xAiwxdO4nRPBpbAXgM
+% /UJq9OdWqcPGJuXN1MH6B1bVy6seaer2GFFEByjYHLVp1+EhkN+l4Z6RtE1NHVNdcdssFjkDnH/z
+% PuDOLXOf/7Ss1wwKc0N7eCZRgIs5aAGbe92K/b9GLtlUQ/bovIk+oIIFMTCCBS0wggUpMIIDEaAD
+% AgECAhATUxYhMg0LMnlbPFcz1ztdMA0GCSqGSIb3DQEBCwUAMEoxITAfBgNVBAMMGFNTTC5jb20g
+% QzJQQSBJQ0EgUjEgMjAyNTEYMBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMQswCQYDVQQGEwJVUzAe
+% Fw0yNjExMDQxMTE4MDBaFw0yNzExMDQxMTE3NTlaME0xCzAJBgNVBAYTAlVTMREwDwYDVQQKDAhT
+% U0wgQ29ycDErMCkGA1UEAwwiU1NMLmNvbSBDMlBBIElDQSBSMSBPQ1NQIFJlc3BvbmRlcjCCAaIw
+% DQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBALojjwUwNXAhIt4PLRgzFqUuGWgZ295Yf0KrFjg7
+% /s2+8DnWjB5vwBquc1iPA6V2zHFt7xFMyB0v06B8bEgEKUHEpHnHkL4EhcZaenRP7hAwW5sTOgaS
+% 3ZVD5p+s3TYUjZzKlYiKhjrlz6NK9jgQtZL2lVvTco1gXEaw+fm02yw4BdUBF47KABUwUeWikwuL
+% +CyQ8XsYjNWOYOxI7M6jL620iGNnHQz/vW4q7qtEa9B4pS15HeP+ozQbIOCU8i86alhm+0rXf912
+% nbLeC3nkqsOIYDZPceUekOVaL14RpQQeRJXxpCFmbVO72HYuyuHUYRbaqsjCuItMXSlb7VaD6RA7
+% 2619vCHPWMncPDEUcN9xiYp+vj6GXt5M3dwDC8wH9OeBPvPIAm3+k3Ku3PLbBK5fwwBxsg0kQXjf
+% P1EhrPOyPFDtMcStKI+CZgC/NyPcY9Z86HquZ+3GufiLGawF6ZSKWE0RuSlQ0WJYr16GUgMA+36M
+% T0PaRH+ScJB+ob+Y4wIDAQABo4GHMIGEMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUOT0QR9yX
+% j6+Ie01zGB3N5e6kpSowDwYJKwYBBQUHMAEFBAIFADATBgNVHSUEDDAKBggrBgEFBQcDCTAdBgNV
+% HQ4EFgQUBy3SgDOXjbYOnvy4BjUNQdKkOtYwDgYDVR0PAQH/BAQDAgeAMA0GCSqGSIb3DQEBCwUA
+% A4ICAQDDnNxV5HGcL956/kGb8NQ5oGUbOKTQSj0N4LKmI3t2KGlPkpBuYb32z+iB7Ar2Ao5w/tzZ
+% N7ZnCa5j8fySukEHIlpEackbNNWuKVsRFdgzlxeoYmInUvk7NpUiY2bDZSvkcmY7DD1ByHOYp697
+% mGVqvlj7vk4g0l/5p772VBc40gUVCBnW/RtGpSefkBrS0IlqcF68WZOAWk07DUiHvDOhH+9Afvbz
+% irVb3n6uJDc1HxaJpCHRVu9wCA6k7NvUPEC8Q8fDJUKN9/o/4Ts7RN6bMViHIwPk6BTTS6OIl0sZ
+% 2Kapvy+rTtz+R3MJbilNIyDpSQFsSzCKT+0I495GR+sAfOvSiYKG+twARKBUAwOg89AribDfWrA4
+% WWDyQErNFV/PrPDVoBesTXPDpuy/oWEj3zm+a99U7smE7EF2mWHWqJ3SWyepUIrpX/HBlTHFBvp8
+% YgwI/+zu0VoJXRQemNYrUZmnbRqZe34DJtMNfRw/n+nVFLep4CBpp+AqHcgkYpUwai9kkNHxHjSj
+% qXUK8SrulHx2JB77bhFwzNvJ6aSWPlEGpxiHP33jlGVgS3237KcP1r2YmrQfqvxH6Ad4D8eOHVT1
+% ssv9OZO7NCXL1MW2T66lKRUMigNIfxJhA4m3UAGI9nhRBtSoNc4xdsClHrCTn/StP61S+Nlcl7jt
+% TAG7JmNwYWRZJnYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WQEA
+% j4r2LmJw1eF7HkztTRjq6Su6dWOCRr3S684l6RBt78+S3ht7eit9jVGn59fqPoAIc34/+bNfCaae
+% Lk3sadN9BU4CDxUIdeQ4FhHRk4KXU5tSb1psK1UJf6+BH1SrurX5iZokW8twkhlnNmFP6ZS5+Jhy
+% 4qu4HagpxMUDxizkVYlEOQFfwGAIcWNi49tE6JESQRMoeS3BaLgj2f/ubZRnnQwjYeS+wd2RFt+D
+% /a0jKOlzI7KcBQEOt28cnqTbwcPNWziqRTaVI1e7HQeO4iAF4soeny97e2F2b8OIIwTPHt3gilQw
+% k3QpQi3YqUnNhvn8xGTMcRdB2G+jKI82mrk2pw==
+% -----END ORIGINAL C2PA MANIFEST-----

@@ -1,0 +1,8 @@
+D=0 E=0 q=0 | isometries 16, paired automorphisms 4, laws 4, arrays +64 -0
+D=0 E=0 q=1 | isometries 8, paired automorphisms 4, laws 2, arrays +32 -0
+D=0 E=1 q=0 | isometries 4, paired automorphisms 4, laws 1, arrays +8 -8
+D=0 E=1 q=1 | isometries 4, paired automorphisms 4, laws 1, arrays +8 -8
+D=1 E=0 q=0 | isometries 16, paired automorphisms 4, laws 4, arrays +64 -0
+D=1 E=0 q=1 | isometries 8, paired automorphisms 4, laws 2, arrays +32 -0
+D=1 E=1 q=0 | isometries 4, paired automorphisms 4, laws 1, arrays +8 -8
+D=1 E=1 q=1 | isometries 4, paired automorphisms 4, laws 1, arrays +8 -8

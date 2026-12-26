@@ -1,0 +1,28 @@
+M dimension 12
+C2^4 1
+C4 x C2^2 9
+C4^2 6
+C8 x C2 0
+D8 x C2 4
+Q8 x C2 4
+Total 24
+Center 4 involutions 3 dimensions from R^2 (2, 0) count 4
+Center 4 involutions 11 dimensions from R^2 (2, 0) count 4
+Center 16 involutions 3 dimensions from R^2 (2, 0) count 6
+Center 16 involutions 7 dimensions from R^2 (1, 0) count 3
+Center 16 involutions 7 dimensions from R^2 (2, 0) count 6
+Center 16 involutions 15 dimensions from R^2 (0,) count 1
+Walsh dimension 24
+C2^4 1
+C4 x C2^2 49
+C4^2 18
+C8 x C2 36
+D8 x C2 0
+Q8 x C2 0
+Total 104
+Center 16 involutions 3 dimensions from R^2 (2, 0) count 18
+Center 16 involutions 3 dimensions from R^2 (3, 2, 1, 0) count 36
+Center 16 involutions 7 dimensions from R^2 (1, 0) count 7
+Center 16 involutions 7 dimensions from R^2 (2, 0) count 18
+Center 16 involutions 7 dimensions from R^2 (2, 1, 0) count 24
+Center 16 involutions 15 dimensions from R^2 (0,) count 1

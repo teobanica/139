@@ -1,0 +1,10 @@
+Admissible (J,T): 6 | coordinate data: 192
+D=0 E=0 q=0 | orbit size 24 | stabilizer size 4
+D=0 E=0 q=1 | orbit size 24 | stabilizer size 4
+D=0 E=1 q=0 | orbit size 24 | stabilizer size 4
+D=0 E=1 q=1 | orbit size 24 | stabilizer size 4
+D=1 E=0 q=0 | orbit size 24 | stabilizer size 4
+D=1 E=0 q=1 | orbit size 24 | stabilizer size 4
+D=1 E=1 q=0 | orbit size 24 | stabilizer size 4
+D=1 E=1 q=1 | orbit size 24 | stabilizer size 4
+All 192 data covered by eight disjoint orbits.

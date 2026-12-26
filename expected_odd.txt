@@ -1,0 +1,4 @@
+p=3: 72 tensors, 3 tensor orbits, 27 paired classes
+p=5: 840 tensors, 5 tensor orbits, 75 paired classes
+p=7: 3696 tensors, 17 tensor orbits, 129 paired classes
+p=13: 50232 tensors, 23 tensor orbits, 397 paired classes

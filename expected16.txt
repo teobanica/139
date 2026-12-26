@@ -1,0 +1,8 @@
+D=0 E=0 q=0 | order of nu 2 | square roots 12 | OK
+D=0 E=0 q=1 | order of nu 2 | square roots 4 | OK
+D=0 E=1 q=0 | order of nu 4 | square roots 12 | OK
+D=0 E=1 q=1 | order of nu 4 | square roots 4 | OK
+D=1 E=0 q=0 | order of nu 2 | square roots 4 | OK
+D=1 E=0 q=1 | order of nu 2 | square roots 12 | OK
+D=1 E=1 q=0 | order of nu 4 | square roots 4 | OK
+D=1 E=1 q=1 | order of nu 4 | square roots 12 | OK

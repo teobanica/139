@@ -1,0 +1,12 @@
+Order 4 | sizes of successive ring powers: 4 2 1
+Cyclic order 4 | eigenarrays modulo global phase: 24
+S = 2I, repeated labels | squared residual = 1
+Strictly upper triangular | sizes of successive ring powers: 8 2 1
+Heisenberg embedding | all 64 products OK
+Trilinear | sizes of successive ring powers: 64 8 1
+Alternating words | sizes of successive ring powers: 64 16 4 1
+Order 64 | trilinear: group law, cocycle, orthogonality OK, negative translations 0/64
+Order 64 | words: group law, cocycle, orthogonality OK, negative translations 32/64
+q = 4 | order 16: residual 5/4, lower bound 3/4
+q = 8 | order 64: residual 11/16, lower bound 21/16
+q = 16 | order 256: residual 23/64, lower bound 105/64
